@@ -93,14 +93,10 @@
         <p class="font-titre font-bold text-petrole text-sm">01 · Veille &amp; diffusion d'offres durables (VOE)</p>
         <h3 class="mt-2 text-2xl sm:text-3xl">Des offres d'emploi durables, prêtes à être remises à vos publics.</h3>
         <p class="mt-4 text-ardoise">Vous repérez une offre en CDI ou CDD long : elle devient en un instant une fiche claire d'une page, avec ce qu'il faut savoir pour candidater. Idéal pour les sorties positives et les parcours vers l'emploi.</p>
-        <form id="form-voe" class="mt-6">
-          <label for="voe-mail" class="block text-sm font-semibold mb-2">Recevoir un exemple de fiche par e-mail</label>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="voe-mail" type="email" required placeholder="vous@votre-structure.fr" class="flex-1 rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20">
-            <button type="submit" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Recevoir l'exemple</button>
-          </div>
-          <p id="voe-retour" class="mt-2 text-sm text-petrole min-h-[1.25rem]" role="status"></p>
-        </form>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" data-voe="fiche1" class="voe-open rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Consulter les fiches PDF générées</button>
+          <button type="button" data-voe="flux" class="voe-open rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-5 py-2.5 transition-colors">Voir le flux automatisé</button>
+        </div>
       </div>
       <div class="lg:col-span-7">
         <div class="rounded-lg border border-trait shadow-sm overflow-hidden bg-perle">
@@ -276,6 +272,27 @@
   </div>
 </footer>
 
+<!-- MODALE VOE -->
+<dialog id="voe-modal" aria-labelledby="voe-titre" class="p-0 m-auto rounded-lg border border-trait shadow-2xl bg-white text-encre w-[min(96vw,1040px)] max-w-none h-[88vh] max-h-none open:flex flex-col backdrop:bg-encre/50">
+  <div class="flex items-center justify-between gap-3 px-4 sm:px-5 h-14 border-b border-trait shrink-0">
+    <h2 id="voe-titre" class="text-base sm:text-lg">Démo 1 · Livrables VOE</h2>
+    <button type="button" id="voe-close" aria-label="Fermer" class="w-9 h-9 grid place-items-center rounded-md text-ardoise hover:bg-perle hover:text-encre text-xl leading-none">&times;</button>
+  </div>
+  <div role="tablist" aria-label="Livrables" class="flex gap-5 px-4 sm:px-5 border-b border-trait overflow-x-auto overflow-y-hidden shrink-0">
+    <button role="tab" data-voe-tab="fiche1" class="tab -mb-px whitespace-nowrap py-3 border-b-2 border-transparent text-sm font-semibold text-ardoise hover:text-petrole" aria-selected="true">Fiche VOE n°1</button>
+    <button role="tab" data-voe-tab="fiche2" class="tab -mb-px whitespace-nowrap py-3 border-b-2 border-transparent text-sm font-semibold text-ardoise hover:text-petrole" aria-selected="false">Fiche VOE n°2</button>
+    <button role="tab" data-voe-tab="flux" class="tab -mb-px whitespace-nowrap py-3 border-b-2 border-transparent text-sm font-semibold text-ardoise hover:text-petrole" aria-selected="false">Flux automatisé</button>
+  </div>
+  <div id="voe-body" class="flex-1 min-h-0 bg-perle overflow-auto"></div>
+  <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-t border-trait shrink-0">
+    <p id="voe-legende" class="text-xs text-ardoise"></p>
+    <div class="flex gap-2">
+      <a id="voe-ouvrir" target="_blank" rel="noopener" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-4 py-2 transition-colors">Ouvrir dans un onglet</a>
+      <a id="voe-telecharger" download class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-4 py-2 transition-colors">Télécharger</a>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ===== Onglets « Votre structure » ===== */
 const STRUCTURES = {
@@ -295,7 +312,7 @@ const STRUCTURES = {
                ["Montrer l'impact","Bilans lisibles pour les financeurs, notamment en quartiers prioritaires (QPV)."]],
     vocab:["Émargement","QPV","FDVA","FSE+","Ateliers sociolinguistiques","Bilan financeur"] }
 };
-const tabs = [...document.querySelectorAll('[role="tab"]')];
+const tabs = [...document.querySelectorAll('#structures [role="tab"]')];
 const panel = document.getElementById('panel');
 function afficher(k){
   const s = STRUCTURES[k];
@@ -338,12 +355,31 @@ document.querySelectorAll('.sujet').forEach(a=>a.addEventListener('click',e=>{
 function mailto(sujet, corps){
   location.href='mailto:contact@arqoria.fr?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
 }
-document.getElementById('form-voe').addEventListener('submit',e=>{
-  e.preventDefault();
-  const m=document.getElementById('voe-mail').value;
-  document.getElementById('voe-retour').textContent="Votre messagerie s'ouvre : validez l'e-mail pour recevoir l'exemple.";
-  mailto("Demande d'un exemple de fiche VOE","Bonjour, merci de m'envoyer un exemple de fiche VOE à l'adresse : "+m);
-});
+/* ===== Modale VOE ===== */
+const VOE = {
+  fiche1:{ type:'pdf', src:'collectif/VOE/fiche-voe-1.pdf', legende:'Fiche VOE n°1 — générée automatiquement' },
+  fiche2:{ type:'pdf', src:'collectif/VOE/fiche-voe-2.pdf', legende:'Fiche VOE n°2 — générée automatiquement' },
+  flux:  { type:'img', src:'collectif/VOE/schema-make-voe.png', legende:'Schéma du flux automatisé : de l\'offre à la fiche' }
+};
+const modal = document.getElementById('voe-modal');
+const voeBody = document.getElementById('voe-body');
+const voeTabs = [...modal.querySelectorAll('[data-voe-tab]')];
+function voeAfficher(k){
+  const d = VOE[k];
+  voeTabs.forEach(t=>{const on=t.dataset.voeTab===k;t.setAttribute('aria-selected',on);});
+  voeBody.innerHTML = d.type==='pdf'
+    ? `<iframe src="${d.src}#view=FitH" title="${d.legende}" class="w-full h-full min-h-[60vh] bg-white"></iframe>`
+    : `<div class="p-4 sm:p-6 grid place-items-center min-h-full"><img src="${d.src}" alt="Schéma du flux automatisé VOE" class="max-w-full h-auto rounded border border-trait bg-white"></div>`;
+  document.getElementById('voe-legende').textContent = d.legende;
+  document.getElementById('voe-ouvrir').href = d.src;
+  const dl = document.getElementById('voe-telecharger'); dl.href = d.src; dl.setAttribute('download', d.src.split('/').pop());
+}
+function voeOuvrir(k){ voeAfficher(k); document.body.classList.add('overflow-hidden'); modal.showModal(); }
+document.querySelectorAll('.voe-open').forEach(b=>b.addEventListener('click',()=>voeOuvrir(b.dataset.voe)));
+voeTabs.forEach(t=>t.addEventListener('click',()=>voeAfficher(t.dataset.voeTab)));
+document.getElementById('voe-close').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{ if(e.target===modal) modal.close(); }); /* clic sur le fond */
+modal.addEventListener('close',()=>{ document.body.classList.remove('overflow-hidden'); voeBody.innerHTML=''; }); /* Échap inclus */
 document.getElementById('form-contact').addEventListener('submit',e=>{
   e.preventDefault();
   const d=new FormData(e.target);
