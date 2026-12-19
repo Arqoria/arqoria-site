@@ -29,7 +29,7 @@
 
 <!-- HEADER -->
 <header class="sticky top-0 z-30 bg-white/95 border-b border-trait">
-  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
     <a href="#top" class="font-titre font-extrabold text-xl tracking-tight text-encre">Arqoria</a>
     <nav class="flex items-center gap-6 text-sm font-medium" aria-label="Navigation principale">
       <a href="#demos" class="text-ardoise hover:text-petrole">Démos</a>
@@ -42,7 +42,7 @@
 
 <!-- HERO -->
 <section class="border-b border-trait">
-  <div class="max-w-6xl mx-auto px-5 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-7">
       <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-4">Arqoria Collectifs</p>
       <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] text-encre">Moins de paperasse.<br>Plus de temps humain.</h1>
@@ -52,23 +52,23 @@
         <a href="#contact" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold px-6 py-3 transition-colors">Parler de votre structure</a>
       </div>
     </div>
-    <aside class="lg:col-span-5" aria-label="Résumé">
+    <aside class="lg:col-span-5" aria-label="Repères">
       <div class="border border-trait rounded-lg bg-perle divide-y divide-trait">
-        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Démonstrateurs à tester</span><span class="font-titre font-bold text-3xl text-petrole">3</span></div>
-        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Familles de structures accompagnées</span><span class="font-titre font-bold text-3xl text-petrole">3</span></div>
-        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Données de vos publics revendues</span><span class="font-titre font-bold text-3xl text-petrole">0</span></div>
-        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Interlocuteur, du premier échange au suivi</span><span class="font-titre font-bold text-3xl text-petrole">1</span></div>
+        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Saisie mobile terrain</span><span class="font-titre font-bold text-xl text-petrole text-right">&lt; 20 sec</span></div>
+        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Hébergement données</span><span class="font-titre font-bold text-xl text-petrole text-right">Europe (UE)</span></div>
+        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Données revendues</span><span class="font-titre font-bold text-xl text-petrole text-right">0 %</span></div>
+        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Mise en route</span><span class="font-titre font-bold text-xl text-petrole text-right">Sur mesure</span></div>
       </div>
-    </aside>
+    
   </div>
 </section>
 
 <!-- VOTRE STRUCTURE -->
 <section id="structures" class="bg-perle border-b border-trait">
-  <div class="max-w-6xl mx-auto px-5 py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-12">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
       <h2 class="text-2xl sm:text-3xl">Votre structure</h2>
-      <div role="tablist" aria-label="Type de structure" class="flex gap-6 border-b border-trait overflow-x-auto max-w-full">
+      <div role="tablist" aria-label="Type de structure" class="flex gap-6 border-b border-trait overflow-x-auto overflow-y-hidden max-w-full">
         <button role="tab" id="tab-of" data-k="of" aria-selected="true" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">OF &amp; CFA</button>
         <button role="tab" id="tab-siae" data-k="siae" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Insertion / SIAE</button>
         <button role="tab" id="tab-asso" data-k="asso" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Associations &amp; FLE</button>
@@ -80,15 +80,15 @@
 
 <!-- DEMOS -->
 <section id="demos">
-  <div class="max-w-6xl mx-auto px-5 pt-16 pb-4">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 lg:pt-16 pb-2">
     <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Les outils</p>
     <h2 class="text-3xl sm:text-4xl">Trois outils concrets à tester</h2>
-    <p class="mt-3 text-ardoise max-w-2xl">Les aperçus ci-dessous utilisent des données fictives, à l'image de ce que vos équipes verraient au quotidien.</p>
+    <p class="mt-3 text-ardoise max-w-xl">Les aperçus ci-dessous utilisent des données fictives, à l'image de ce que vos équipes verraient au quotidien.</p>
   </div>
 
   <!-- DEMO 1 : texte gauche / aperçu droite -->
   <div class="border-b border-trait">
-    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
         <p class="font-titre font-bold text-petrole text-sm">01 · Veille &amp; diffusion d'offres durables (VOE)</p>
         <h3 class="mt-2 text-2xl sm:text-3xl">Des offres d'emploi durables, prêtes à être remises à vos publics.</h3>
@@ -119,7 +119,7 @@
               </div>
               <dl class="grid grid-cols-2 gap-x-4 gap-y-3 py-4 text-xs border-b border-trait">
                 <div><dt class="text-ardoise">Employeur</dt><dd class="font-semibold">Entreprise exemple</dd></div>
-                <div><dt class="text-ardoise">Lieu</dt><dd class="font-semibold">Villeurbanne (69)</dd></div>
+                <div><dt class="text-ardoise">Lieu</dt><dd class="font-semibold">Nice (06)</dd></div>
                 <div><dt class="text-ardoise">Temps de travail</dt><dd class="font-semibold">35 h / semaine</dd></div>
                 <div><dt class="text-ardoise">Rémunération</dt><dd class="font-semibold">1 900 € brut / mois</dd></div>
               </dl>
@@ -141,7 +141,7 @@
 
   <!-- DEMO 2 : aperçu gauche / texte droite -->
   <div class="bg-perle border-b border-trait">
-    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 lg:order-2 min-w-0">
         <p class="font-titre font-bold text-petrole text-sm">02 · Veille subventions &amp; marchés publics</p>
         <h3 class="mt-2 text-2xl sm:text-3xl">Les appels qui vous concernent, sans passer vos matinées à chercher.</h3>
@@ -159,17 +159,16 @@
             <p class="font-titre font-bold text-sm">Derniers appels détectés</p>
             <span class="text-xs text-ardoise">Données fictives</span>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm min-w-[680px]">
-              <thead><tr class="text-left text-xs uppercase tracking-wider text-ardoise bg-perle">
-                <th class="px-5 py-3 font-semibold min-w-[220px]">Dispositif</th><th class="px-3 py-3 font-semibold">Financeur</th><th class="px-3 py-3 font-semibold">Territoire</th><th class="px-3 py-3 font-semibold">Date limite</th><th class="px-5 py-3 font-semibold">Statut</th>
+          <table class="w-full text-sm block sm:table">
+              <thead class="hidden sm:table-header-group"><tr class="text-left text-xs uppercase tracking-wider text-ardoise bg-perle">
+                <th class="px-5 py-3 font-semibold">Dispositif</th><th class="px-3 py-3 font-semibold">Financeur &amp; Zone</th><th class="px-3 py-3 font-semibold whitespace-nowrap">Date limite</th><th class="px-5 py-3 font-semibold">Statut</th>
               </tr></thead>
-              <tbody class="divide-y divide-trait">
-                <tr><td class="px-5 py-4 font-semibold">Parcours vers l'emploi des publics éloignés</td><td class="px-3 py-4 text-ardoise">FSE+</td><td class="px-3 py-4 text-ardoise">Auvergne-Rhône-Alpes</td><td class="px-3 py-4 whitespace-nowrap">15 janv. 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200">Clôture proche</span></td></tr>
-                <tr><td class="px-5 py-4 font-semibold">Ateliers sociolinguistiques en QPV</td><td class="px-3 py-4 text-ardoise">Aides-territoires</td><td class="px-3 py-4 text-ardoise">Métropole de Lyon</td><td class="px-3 py-4 whitespace-nowrap">12 févr. 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
-                <tr><td class="px-5 py-4 font-semibold">Accord-cadre de formation linguistique</td><td class="px-3 py-4 text-ardoise">BOAMP</td><td class="px-3 py-4 text-ardoise">Occitanie</td><td class="px-3 py-4 whitespace-nowrap">4 mars 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
-                <tr><td class="px-5 py-4 font-semibold">Fonctionnement et innovation associative</td><td class="px-3 py-4 text-ardoise">FDVA</td><td class="px-3 py-4 text-ardoise">National</td><td class="px-3 py-4 whitespace-nowrap">26 mars 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
-                <tr><td class="px-5 py-4 font-semibold">Chantiers d'insertion — appel 2027</td><td class="px-3 py-4 text-ardoise">DDETS</td><td class="px-3 py-4 text-ardoise">Départemental</td><td class="px-3 py-4 whitespace-nowrap">Avril 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-slate-100 text-slate-700 border border-trait">À venir</span></td></tr>
+              <tbody class="block sm:table-row-group divide-y divide-trait">
+                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Parcours vers l'emploi des publics éloignés</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">FSE+</span><span class="block text-xs whitespace-nowrap">Région Sud / PACA</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">15 janv. 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-amber-50 text-amber-800 border-amber-200">Clôture proche</span></td></tr>
+                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Ateliers sociolinguistiques en QPV</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">Aides-territoires</span><span class="block text-xs whitespace-nowrap">Alpes-Maritimes (06)</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">12 févr. 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
+                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Accord-cadre de formation linguistique</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">BOAMP</span><span class="block text-xs whitespace-nowrap">National</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">4 mars 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
+                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Fonctionnement et innovation associative</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">FDVA</span><span class="block text-xs whitespace-nowrap">National</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">26 mars 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
+                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Chantiers d'insertion — appel 2027</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">DDETS</span><span class="block text-xs whitespace-nowrap">Alpes-Maritimes (06)</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">Avril 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-slate-100 text-slate-700 border-trait">À venir</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -180,7 +179,7 @@
 
   <!-- DEMO 3 : texte gauche / aperçu droite -->
   <div class="border-b border-trait">
-    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
         <p class="font-titre font-bold text-petrole text-sm">03 · Portail terrain</p>
         <h3 class="mt-2 text-2xl sm:text-3xl">Du téléphone de l'animateur au bilan du financeur, sans ressaisie.</h3>
@@ -231,13 +230,13 @@
 
 <!-- APPROCHE -->
 <section id="approche" class="bg-perle border-b border-trait">
-  <div class="max-w-6xl mx-auto px-5 py-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16">
     <div class="grid lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5">
         <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Approche Arqoria</p>
         <h2 class="text-3xl sm:text-4xl">Né du terrain, construit pour durer.</h2>
       </div>
-      <div class="lg:col-span-7 text-ardoise space-y-4">
+      <div class="lg:col-span-7 text-ardoise space-y-4 max-w-xl">
         <p>J'ai accompagné des publics, des équipes et monté des dossiers de financement européens. Partout, le même constat : des professionnels engagés qui passent leurs soirées sur des tableaux et des justificatifs plutôt qu'auprès des personnes qu'ils servent.</p>
         <p>Arqoria est ma réponse : peu d'outils, bien faits, pensés avec vous et pour vos contraintes réelles.</p>
         <p class="font-titre font-bold text-encre pt-2">Le fondateur d'Arqoria<span class="block font-sans font-normal text-sm text-ardoise">Accompagnement, ingénierie de projets, dossiers européens</span></p>
@@ -253,7 +252,7 @@
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="max-w-6xl mx-auto px-5 py-16 grid lg:grid-cols-12 gap-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10">
     <div class="lg:col-span-5">
       <h2 class="text-3xl">Parlons de votre structure</h2>
       <p class="mt-3 text-ardoise">Une question, une démo à organiser ? Nous répondons personnellement.</p>
@@ -262,7 +261,7 @@
     <form id="form-contact" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
       <div><label for="nom" class="block text-sm font-semibold mb-1.5">Nom</label><input id="nom" name="nom" required autocomplete="name" class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></div>
       <div><label for="email" class="block text-sm font-semibold mb-1.5">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></div>
-      <div class="sm:col-span-2"><label for="message" class="block text-sm font-semibold mb-1.5">Message</label><textarea id="message" name="message" rows="4" required class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></textarea></div>
+      <div class="sm:col-span-2"><label for="message" class="block text-sm font-semibold mb-1.5">Message</label><textarea id="message" name="message" rows="4" required placeholder="Votre message…" class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></textarea></div>
       <div class="sm:col-span-2"><button type="submit" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Envoyer le message</button></div>
     </form>
   </div>
@@ -271,9 +270,9 @@
 </main>
 
 <footer class="border-t border-trait bg-perle">
-  <div class="max-w-6xl mx-auto px-5 py-6 flex flex-col sm:flex-row justify-between gap-2 text-sm text-ardoise">
-    <p><span class="font-titre font-bold text-encre">Arqoria</span> · Arqoria Collectifs</p>
-    <p><a href="mailto:contact@arqoria.fr" class="hover:text-petrole">contact@arqoria.fr</a> · Mentions légales à compléter</p>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row justify-between gap-2 text-sm text-ardoise">
+    <p><span class="font-titre font-bold text-encre">Arqoria</span></p>
+    <p><a href="mailto:contact@arqoria.fr" class="hover:text-petrole">contact@arqoria.fr</a> · Arqoria Collectifs — Démonstrateur</p>
   </div>
 </footer>
 
@@ -320,8 +319,9 @@ afficher('of');
 const URL_DEMO_TERRAIN = ""; // ex. "https://demo.arqoria.fr"
 
 function versContact(sujet, message){
-  document.getElementById('message').value = message || '';
-  document.getElementById('form-contact').dataset.sujet = sujet;
+  const f = document.getElementById('form-contact');
+  f.dataset.sujet = sujet;
+  document.getElementById('message').value = message;
   document.getElementById('contact').scrollIntoView({behavior:'smooth'});
   document.getElementById('nom').focus({preventScroll:true});
 }
@@ -329,9 +329,9 @@ document.getElementById('btn-terrain').addEventListener('click',()=>{
   if(URL_DEMO_TERRAIN){ window.open(URL_DEMO_TERRAIN,'_blank','noopener'); return; }
   versContact("Demande de démo du portail terrain","Bonjour, je souhaite accéder à la démo interactive du portail terrain.");
 });
-document.querySelectorAll('.sujet').forEach(a=>a.addEventListener('click',()=>{
-  document.getElementById('form-contact').dataset.sujet = a.dataset.sujet;
-  document.getElementById('message').value = a.dataset.sujet + '.';
+document.querySelectorAll('.sujet').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  versContact(a.dataset.sujet,"Bonjour, je souhaite tester la veille subventions et marchés publics.");
 }));
 
 /* ===== Formulaires : ouvrent la messagerie, rien n'est envoyé sans votre validation ===== */
