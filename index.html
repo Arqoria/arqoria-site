@@ -3,149 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arqoria Collectifs — Rendre du temps humain à vos équipes</title>
-<meta name="description" content="Arqoria Collectifs allège la paperasse des organismes de formation, structures d'insertion et associations employeuses, pour rendre du temps à l'accompagnement.">
+<title>Arqoria Collectifs — Moins de paperasse, plus de temps humain</title>
+<meta name="description" content="Arqoria Collectifs allège l'administratif des organismes de formation, structures d'insertion (SIAE) et associations employeuses.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { encre:'#0F172A', ardoise:'#475569', perle:'#F8FAFC', trait:'#E2E8F0',
+                petrole:{ DEFAULT:'#0F4C5C', dark:'#0A3642', 50:'#EEF5F7' } },
+      fontFamily: { titre:['"Plus Jakarta Sans"','system-ui','sans-serif'], sans:['Inter','system-ui','sans-serif'] }
+    } }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+  .tab[aria-selected="true"]{color:#0F4C5C;border-color:#0F4C5C}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body>
+<body class="bg-white text-encre font-sans antialiased">
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#top">Arqoria</a>
-    <nav aria-label="Navigation principale">
-      <a href="#demos">Outils à tester</a>
-      <a href="#contact" class="btn btn-terra" style="color:#fff;padding:9px 20px">Contact</a>
+<!-- HEADER -->
+<header class="sticky top-0 z-30 bg-white/95 border-b border-trait">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#top" class="font-titre font-extrabold text-xl tracking-tight text-encre">Arqoria</a>
+    <nav class="flex items-center gap-6 text-sm font-medium" aria-label="Navigation principale">
+      <a href="#demos" class="text-ardoise hover:text-petrole">Démos</a>
+      <a href="#contact" class="inline-flex items-center rounded-md bg-petrole hover:bg-petrole-dark text-white px-4 py-2 transition-colors">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <span class="badge">Arqoria Collectifs</span>
-      <h1>Moins de paperasse, plus de <em>temps humain</em>.</h1>
-      <p class="lead">Nous aidons les organismes de formation, les structures d'insertion (SIAE) et les associations employeuses à se libérer des tâches administratives, pour consacrer leur énergie à ceux qu'elles accompagnent.</p>
-      <div class="actions">
-        <a class="btn btn-terra" href="#demos">Tester les outils</a>
-        <a class="btn btn-ligne" href="#contact">Parlons de votre structure</a>
+
+<!-- HERO -->
+<section class="border-b border-trait">
+  <div class="max-w-6xl mx-auto px-5 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7">
+      <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-4">Arqoria Collectifs</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.05] text-encre">Moins de paperasse.<br>Plus de temps humain.</h1>
+      <p class="mt-6 text-lg text-ardoise max-w-xl">Des outils sobres pour les organismes de formation, les structures d'insertion (SIAE) et les associations employeuses : l'administratif s'allège, les équipes retrouvent du temps pour accompagner.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#demos" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Voir les 3 démos</a>
+        <a href="#contact" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold px-6 py-3 transition-colors">Parler de votre structure</a>
       </div>
     </div>
-  </section>
-
-  <section class="structures" id="structures">
-    <div class="wrap">
-      <h2>Votre structure</h2>
-      <p class="intro">Chaque métier a ses mots et ses contraintes. Choisissez la vôtre pour voir ce que nous pouvons concrètement alléger.</p>
-      <div class="tablist" role="tablist" aria-label="Type de structure">
-        <button class="tab" role="tab" id="tab-of" data-cle="of" aria-controls="panel" aria-selected="true">OF &amp; CFA</button>
-        <button class="tab" role="tab" id="tab-siae" data-cle="siae" aria-controls="panel" aria-selected="false" tabindex="-1">Insertion / SIAE</button>
-        <button class="tab" role="tab" id="tab-asso" data-cle="asso" aria-controls="panel" aria-selected="false" tabindex="-1">Associations &amp; FLE</button>
+    <aside class="lg:col-span-5" aria-label="Résumé">
+      <div class="border border-trait rounded-lg bg-perle divide-y divide-trait">
+        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Démonstrateurs à tester</span><span class="font-titre font-bold text-3xl text-petrole">3</span></div>
+        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Familles de structures accompagnées</span><span class="font-titre font-bold text-3xl text-petrole">3</span></div>
+        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Données de vos publics revendues</span><span class="font-titre font-bold text-3xl text-petrole">0</span></div>
+        <div class="p-5 flex items-baseline justify-between"><span class="text-sm text-ardoise">Interlocuteur, du premier échange au suivi</span><span class="font-titre font-bold text-3xl text-petrole">1</span></div>
       </div>
-      <div class="panel" id="panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- VOTRE STRUCTURE -->
+<section id="structures" class="bg-perle border-b border-trait">
+  <div class="max-w-6xl mx-auto px-5 py-12">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
+      <h2 class="text-2xl sm:text-3xl">Votre structure</h2>
+      <div role="tablist" aria-label="Type de structure" class="flex gap-6 border-b border-trait overflow-x-auto max-w-full">
+        <button role="tab" id="tab-of" data-k="of" aria-selected="true" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">OF &amp; CFA</button>
+        <button role="tab" id="tab-siae" data-k="siae" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Insertion / SIAE</button>
+        <button role="tab" id="tab-asso" data-k="asso" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Associations &amp; FLE</button>
+      </div>
     </div>
-  </section>
+    <div id="panel" role="tabpanel" tabindex="0" aria-live="polite" class="bg-white border border-trait rounded-lg"></div>
+  </div>
+</section>
 
-  <section id="demos">
-    <div class="wrap">
-      <h2>Trois outils concrets à tester</h2>
-      <p class="intro">Des démonstrateurs simples, pensés avec et pour le terrain. Essayez-les sans engagement.</p>
-      <div class="outils">
+<!-- DEMOS -->
+<section id="demos">
+  <div class="max-w-6xl mx-auto px-5 pt-16 pb-4">
+    <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Les outils</p>
+    <h2 class="text-3xl sm:text-4xl">Trois outils concrets à tester</h2>
+    <p class="mt-3 text-ardoise max-w-2xl">Les aperçus ci-dessous utilisent des données fictives, à l'image de ce que vos équipes verraient au quotidien.</p>
+  </div>
 
-        <article class="carte">
-          <span class="num">Outil 1</span>
-          <h3>Veille &amp; diffusion d'offres durables</h3>
-          <p>Repérez les offres d'emploi durables (VOE) adaptées à vos publics et diffusez-les en une fiche claire, prête à imprimer ou à envoyer.</p>
-          <button class="btn btn-ligne" data-demo="pdf">Voir un exemple de fiche PDF</button>
-          <p class="retour" id="retour-pdf" role="status"></p>
-          <form class="mini" id="form-essai">
-            <label for="essai-mail">Recevoir la fiche par e-mail (essai)</label>
-            <div class="rang">
-              <input type="email" id="essai-mail" placeholder="vous@structure.fr" required>
-              <button class="btn btn-terra" type="submit">Envoyer</button>
-            </div>
-            <p class="retour" id="retour-mail" role="status"></p>
-          </form>
-        </article>
-
-        <article class="carte">
-          <span class="num">Outil 2</span>
-          <h3>Veille subventions &amp; marchés publics</h3>
-          <p>FSE+, Aides-territoires, BOAMP : les appels pertinents pour vous, triés et datés.</p>
-          <div class="tableau-wrap">
-            <table>
-              <thead><tr><th>Appel détecté</th><th>Date limite</th></tr></thead>
-              <tbody>
-                <tr><td><span class="tag">FSE+</span><br><strong>Parcours vers l'emploi</strong><br>Publics éloignés de l'emploi</td><td>14 fév.</td></tr>
-                <tr><td><span class="tag">Aides-territoires</span><br><strong>Alphabétisation &amp; FLE</strong><br>Soutien aux ateliers locaux</td><td>28 fév.</td></tr>
-                <tr><td><span class="tag">BOAMP</span><br><strong>Formation linguistique</strong><br>Accord-cadre régional</td><td>7 mars</td></tr>
-                <tr><td><span class="tag">FDVA</span><br><strong>Développement de la vie associative</strong><br>Fonctionnement &amp; innovation</td><td>21 mars</td></tr>
-              </tbody>
-            </table>
+  <!-- DEMO 1 : texte gauche / aperçu droite -->
+  <div class="border-b border-trait">
+    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <p class="font-titre font-bold text-petrole text-sm">01 · Veille &amp; diffusion d'offres durables (VOE)</p>
+        <h3 class="mt-2 text-2xl sm:text-3xl">Des offres d'emploi durables, prêtes à être remises à vos publics.</h3>
+        <p class="mt-4 text-ardoise">Vous repérez une offre en CDI ou CDD long : elle devient en un instant une fiche claire d'une page, avec ce qu'il faut savoir pour candidater. Idéal pour les sorties positives et les parcours vers l'emploi.</p>
+        <form id="form-voe" class="mt-6">
+          <label for="voe-mail" class="block text-sm font-semibold mb-2">Recevoir un exemple de fiche par e-mail</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="voe-mail" type="email" required placeholder="vous@votre-structure.fr" class="flex-1 rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20">
+            <button type="submit" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Recevoir l'exemple</button>
           </div>
-          <p class="note">Données d'exemple, en attendant le flux réel.</p>
-        </article>
-
-        <article class="carte">
-          <span class="num">Outil 3</span>
-          <h3>Portail terrain</h3>
-          <p>Suivi d'ateliers, émargement sur mobile et bilans pour les financeurs : tout au même endroit, simple à prendre en main.</p>
-          <button class="btn btn-terra" data-demo="terrain">Tester la démo en 1 clic</button>
-          <p class="retour" id="retour-terrain" role="status"></p>
-        </article>
-
+          <p id="voe-retour" class="mt-2 text-sm text-petrole min-h-[1.25rem]" role="status"></p>
+        </form>
       </div>
-    </div>
-  </section>
-
-  <section class="pourquoi" id="pourquoi">
-    <div class="wrap pourquoi-grille">
-      <div class="photo" id="photo-fondateur">
-        <!-- Remplacer par : <img src="assets/fondateur.jpg" alt="Portrait du fondateur d'Arqoria"> -->
-        <span>Photo du fondateur<br>(à ajouter)</span>
-      </div>
-      <div>
-        <h2>Pourquoi Arqoria ?</h2>
-        <blockquote>
-          <p>J'ai passé des années au contact du terrain : à accompagner des équipes et des publics, et à monter des dossiers de financement, européens notamment. J'ai vu, trop souvent, des professionnels brillants passer leurs soirées sur des tableaux et des justificatifs plutôt qu'auprès des personnes qu'ils servent.</p>
-          <p>Arqoria est née de ce constat. Je construis des outils sobres, qui font une chose et la font bien, avec un soin particulier pour la sécurité des données de vos publics. Pas de promesses démesurées : des solutions qui s'adaptent à votre réalité.</p>
-          <p class="signature">— Le fondateur d'Arqoria</p>
-        </blockquote>
-        <div class="engagements">
-          <span class="chip">Pensé avec le terrain</span>
-          <span class="chip">Outils sobres</span>
-          <span class="chip">Données protégées</span>
+      <div class="lg:col-span-7">
+        <div class="rounded-lg border border-trait shadow-sm overflow-hidden bg-perle">
+          <div class="flex items-center gap-2 px-4 h-10 border-b border-trait bg-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-trait"></span><span class="w-2.5 h-2.5 rounded-full bg-trait"></span><span class="w-2.5 h-2.5 rounded-full bg-trait"></span>
+            <span class="ml-3 text-xs text-ardoise">fiche-voe-exemple.pdf</span>
+          </div>
+          <div class="p-5 sm:p-8">
+            <div class="bg-white border border-trait mx-auto max-w-md p-6 sm:p-7 shadow-sm">
+              <div class="flex items-start justify-between border-b border-trait pb-4">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-widest text-petrole">Offre durable · VOE</p>
+                  <p class="font-titre font-bold text-lg mt-1 leading-tight">Agent·e de maintenance des bâtiments</p>
+                </div>
+                <span class="text-[10px] font-semibold bg-petrole text-white px-2 py-1 rounded">CDI</span>
+              </div>
+              <dl class="grid grid-cols-2 gap-x-4 gap-y-3 py-4 text-xs border-b border-trait">
+                <div><dt class="text-ardoise">Employeur</dt><dd class="font-semibold">Entreprise exemple</dd></div>
+                <div><dt class="text-ardoise">Lieu</dt><dd class="font-semibold">Villeurbanne (69)</dd></div>
+                <div><dt class="text-ardoise">Temps de travail</dt><dd class="font-semibold">35 h / semaine</dd></div>
+                <div><dt class="text-ardoise">Rémunération</dt><dd class="font-semibold">1 900 € brut / mois</dd></div>
+              </dl>
+              <div class="py-4 text-xs border-b border-trait">
+                <p class="font-semibold mb-1.5">Ce qu'il faut pour candidater</p>
+                <ul class="space-y-1 text-ardoise list-disc pl-4"><li>Une première expérience en entretien technique appréciée</li><li>Permis B souhaité</li><li>Formation assurée en interne</li></ul>
+              </div>
+              <div class="pt-4 flex items-center justify-between text-xs">
+                <span class="text-ardoise">Contact : conseiller·ère référent·e</span>
+                <span class="font-semibold text-petrole">Réf. VOE-0142</span>
+              </div>
+            </div>
+            <p class="mt-4 text-center text-xs text-ardoise">Exemple fictif — mise en page type d'une fiche générée.</p>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section id="contact">
-    <div class="wrap contact-grille">
-      <div>
-        <h2>Parlons-en</h2>
-        <p class="intro">Une question, une démonstration à organiser ? Écrivez-nous, nous répondons personnellement.</p>
-        <a class="mail" href="mailto:contact@arqoria.fr">contact@arqoria.fr</a>
+  <!-- DEMO 2 : aperçu gauche / texte droite -->
+  <div class="bg-perle border-b border-trait">
+    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 lg:order-2 min-w-0">
+        <p class="font-titre font-bold text-petrole text-sm">02 · Veille subventions &amp; marchés publics</p>
+        <h3 class="mt-2 text-2xl sm:text-3xl">Les appels qui vous concernent, sans passer vos matinées à chercher.</h3>
+        <p class="mt-4 text-ardoise">FSE+, Aides-territoires, BOAMP : les nouveaux dispositifs sont repérés, triés selon votre activité et votre territoire, avec la date limite en évidence.</p>
+        <ul class="mt-5 space-y-2 text-sm text-ardoise">
+          <li class="flex gap-2"><span class="text-petrole font-bold">—</span> Un résumé hebdomadaire des nouveaux appels</li>
+          <li class="flex gap-2"><span class="text-petrole font-bold">—</span> Filtres par financeur, territoire et public</li>
+          <li class="flex gap-2"><span class="text-petrole font-bold">—</span> Alertes avant chaque date limite</li>
+        </ul>
+        <a href="#contact" data-sujet="Demande d'accès à la veille subventions" class="sujet mt-6 inline-flex rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Demander un essai de la veille</a>
       </div>
-      <form class="form" id="form-contact">
-        <div><label for="nom">Votre nom</label><input id="nom" name="nom" required autocomplete="name"></div>
-        <div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-        <div><label for="message">Votre message</label><textarea id="message" name="message" required></textarea></div>
-        <button class="btn btn-terra" type="submit">Envoyer le message</button>
-      </form>
+      <div class="lg:col-span-7 lg:order-1 min-w-0">
+        <div class="rounded-lg border border-trait shadow-sm bg-white overflow-hidden">
+          <div class="flex items-center justify-between px-5 h-12 border-b border-trait">
+            <p class="font-titre font-bold text-sm">Derniers appels détectés</p>
+            <span class="text-xs text-ardoise">Données fictives</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[680px]">
+              <thead><tr class="text-left text-xs uppercase tracking-wider text-ardoise bg-perle">
+                <th class="px-5 py-3 font-semibold min-w-[220px]">Dispositif</th><th class="px-3 py-3 font-semibold">Financeur</th><th class="px-3 py-3 font-semibold">Territoire</th><th class="px-3 py-3 font-semibold">Date limite</th><th class="px-5 py-3 font-semibold">Statut</th>
+              </tr></thead>
+              <tbody class="divide-y divide-trait">
+                <tr><td class="px-5 py-4 font-semibold">Parcours vers l'emploi des publics éloignés</td><td class="px-3 py-4 text-ardoise">FSE+</td><td class="px-3 py-4 text-ardoise">Auvergne-Rhône-Alpes</td><td class="px-3 py-4 whitespace-nowrap">15 janv. 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200">Clôture proche</span></td></tr>
+                <tr><td class="px-5 py-4 font-semibold">Ateliers sociolinguistiques en QPV</td><td class="px-3 py-4 text-ardoise">Aides-territoires</td><td class="px-3 py-4 text-ardoise">Métropole de Lyon</td><td class="px-3 py-4 whitespace-nowrap">12 févr. 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
+                <tr><td class="px-5 py-4 font-semibold">Accord-cadre de formation linguistique</td><td class="px-3 py-4 text-ardoise">BOAMP</td><td class="px-3 py-4 text-ardoise">Occitanie</td><td class="px-3 py-4 whitespace-nowrap">4 mars 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
+                <tr><td class="px-5 py-4 font-semibold">Fonctionnement et innovation associative</td><td class="px-3 py-4 text-ardoise">FDVA</td><td class="px-3 py-4 text-ardoise">National</td><td class="px-3 py-4 whitespace-nowrap">26 mars 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200">Ouvert</span></td></tr>
+                <tr><td class="px-5 py-4 font-semibold">Chantiers d'insertion — appel 2027</td><td class="px-3 py-4 text-ardoise">DDETS</td><td class="px-3 py-4 text-ardoise">Départemental</td><td class="px-3 py-4 whitespace-nowrap">Avril 2027</td><td class="px-5 py-4"><span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-slate-100 text-slate-700 border border-trait">À venir</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+
+  <!-- DEMO 3 : texte gauche / aperçu droite -->
+  <div class="border-b border-trait">
+    <div class="max-w-6xl mx-auto px-5 py-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <p class="font-titre font-bold text-petrole text-sm">03 · Portail terrain</p>
+        <h3 class="mt-2 text-2xl sm:text-3xl">Du téléphone de l'animateur au bilan du financeur, sans ressaisie.</h3>
+        <p class="mt-4 text-ardoise">Les présences se signent sur mobile pendant l'atelier. Les heures, les participants et les indicateurs alimentent directement les bilans attendus par vos financeurs.</p>
+        <button id="btn-terrain" type="button" class="mt-6 rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Lancer la démo interactive</button>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-12 gap-4 items-end">
+          <!-- Tableau de bord -->
+          <div class="col-span-12 sm:col-span-8 rounded-lg border border-trait shadow-sm bg-white overflow-hidden">
+            <div class="flex items-center gap-2 px-4 h-10 border-b border-trait bg-perle">
+              <span class="w-2.5 h-2.5 rounded-full bg-trait"></span><span class="w-2.5 h-2.5 rounded-full bg-trait"></span><span class="w-2.5 h-2.5 rounded-full bg-trait"></span>
+              <span class="ml-3 text-xs text-ardoise">Tableau de bord · Ateliers 2026-2027</span>
+            </div>
+            <div class="p-5">
+              <div class="grid grid-cols-3 gap-3">
+                <div class="border border-trait rounded-md p-3"><p class="text-[11px] text-ardoise">Ateliers ce mois</p><p class="font-titre font-bold text-2xl">24</p></div>
+                <div class="border border-trait rounded-md p-3"><p class="text-[11px] text-ardoise">Présence moyenne</p><p class="font-titre font-bold text-2xl">87 %</p></div>
+                <div class="border border-trait rounded-md p-3"><p class="text-[11px] text-ardoise">Heures réalisées</p><p class="font-titre font-bold text-2xl">312</p></div>
+              </div>
+              <p class="mt-5 text-xs font-semibold">Avancement du bilan financeur</p>
+              <div class="mt-2 space-y-3 text-xs">
+                <div><div class="flex justify-between text-ardoise mb-1"><span>FSE+ — heures et participants</span><span>92 %</span></div><div class="h-2 bg-perle rounded-full border border-trait"><div class="h-full bg-petrole rounded-full" style="width:92%"></div></div></div>
+                <div><div class="flex justify-between text-ardoise mb-1"><span>Ville — indicateurs QPV</span><span>68 %</span></div><div class="h-2 bg-perle rounded-full border border-trait"><div class="h-full bg-petrole rounded-full" style="width:68%"></div></div></div>
+                <div><div class="flex justify-between text-ardoise mb-1"><span>FDVA — rapport d'activité</span><span>40 %</span></div><div class="h-2 bg-perle rounded-full border border-trait"><div class="h-full bg-petrole rounded-full" style="width:40%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- Smartphone -->
+          <div class="col-span-12 sm:col-span-4 flex justify-center">
+            <div class="w-44 rounded-[1.6rem] border-[6px] border-encre bg-white overflow-hidden shadow-sm">
+              <div class="bg-petrole text-white px-3 py-2.5"><p class="text-[10px] opacity-80">Atelier FLE · Niveau A1</p><p class="font-titre font-bold text-sm">Émargement</p></div>
+              <ul class="divide-y divide-trait text-[11px]">
+                <li class="flex items-center justify-between px-3 py-2"><span>A. Benali</span><span class="w-4 h-4 rounded bg-petrole text-white grid place-items-center text-[9px]">✓</span></li>
+                <li class="flex items-center justify-between px-3 py-2"><span>M. Diallo</span><span class="w-4 h-4 rounded bg-petrole text-white grid place-items-center text-[9px]">✓</span></li>
+                <li class="flex items-center justify-between px-3 py-2"><span>S. Kowalska</span><span class="w-4 h-4 rounded bg-petrole text-white grid place-items-center text-[9px]">✓</span></li>
+                <li class="flex items-center justify-between px-3 py-2"><span>R. Haddad</span><span class="w-4 h-4 rounded border border-trait"></span></li>
+              </ul>
+              <div class="p-3"><div class="rounded bg-petrole text-white text-center text-[11px] font-semibold py-2">Valider · 3/4</div></div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-ardoise">Aperçu illustratif — données fictives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROCHE -->
+<section id="approche" class="bg-perle border-b border-trait">
+  <div class="max-w-6xl mx-auto px-5 py-16">
+    <div class="grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5">
+        <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Approche Arqoria</p>
+        <h2 class="text-3xl sm:text-4xl">Né du terrain, construit pour durer.</h2>
+      </div>
+      <div class="lg:col-span-7 text-ardoise space-y-4">
+        <p>J'ai accompagné des publics, des équipes et monté des dossiers de financement européens. Partout, le même constat : des professionnels engagés qui passent leurs soirées sur des tableaux et des justificatifs plutôt qu'auprès des personnes qu'ils servent.</p>
+        <p>Arqoria est ma réponse : peu d'outils, bien faits, pensés avec vous et pour vos contraintes réelles.</p>
+        <p class="font-titre font-bold text-encre pt-2">Le fondateur d'Arqoria<span class="block font-sans font-normal text-sm text-ardoise">Accompagnement, ingénierie de projets, dossiers européens</span></p>
+      </div>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-px bg-trait border border-trait rounded-lg overflow-hidden">
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">01</p><h3 class="mt-1 text-lg">Sobriété</h3><p class="mt-2 text-sm text-ardoise">Chaque outil fait une chose utile et la fait bien. Pas de fonctions inutiles, pas de formation interminable.</p></div>
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">02</p><h3 class="mt-1 text-lg">Propriété de vos données</h3><p class="mt-2 text-sm text-ardoise">Vos données vous appartiennent. Elles ne sont ni revendues ni réutilisées, et vous pouvez les récupérer à tout moment.</p></div>
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">03</p><h3 class="mt-1 text-lg">Conformité RGPD</h3><p class="mt-2 text-sm text-ardoise">Collecte limitée au nécessaire, accès maîtrisés, et une attention particulière aux informations de vos publics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w-6xl mx-auto px-5 py-16 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5">
+      <h2 class="text-3xl">Parlons de votre structure</h2>
+      <p class="mt-3 text-ardoise">Une question, une démo à organiser ? Nous répondons personnellement.</p>
+      <a href="mailto:contact@arqoria.fr" class="mt-5 inline-block font-titre font-bold text-xl text-petrole hover:text-petrole-dark">contact@arqoria.fr</a>
+    </div>
+    <form id="form-contact" class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+      <div><label for="nom" class="block text-sm font-semibold mb-1.5">Nom</label><input id="nom" name="nom" required autocomplete="name" class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></div>
+      <div><label for="email" class="block text-sm font-semibold mb-1.5">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></div>
+      <div class="sm:col-span-2"><label for="message" class="block text-sm font-semibold mb-1.5">Message</label><textarea id="message" name="message" rows="4" required class="w-full rounded-md border border-trait px-3 py-2.5 text-sm focus:outline-none focus:border-petrole focus:ring-2 focus:ring-petrole/20"></textarea></div>
+      <div class="sm:col-span-2"><button type="submit" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Envoyer le message</button></div>
+    </form>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="wrap pied">
-    <p><strong>Arqoria</strong> · Arqoria Collectifs</p>
-    <p><a href="mailto:contact@arqoria.fr">contact@arqoria.fr</a> · Mentions légales à compléter</p>
+<footer class="border-t border-trait bg-perle">
+  <div class="max-w-6xl mx-auto px-5 py-6 flex flex-col sm:flex-row justify-between gap-2 text-sm text-ardoise">
+    <p><span class="font-titre font-bold text-encre">Arqoria</span> · Arqoria Collectifs</p>
+    <p><a href="mailto:contact@arqoria.fr" class="hover:text-petrole">contact@arqoria.fr</a> · Mentions légales à compléter</p>
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
+<script>
+/* ===== Onglets « Votre structure » ===== */
+const STRUCTURES = {
+  of: { titre:"Organismes de formation & CFA",
+    objectifs:[["Rester prêt pour Qualiopi","Preuves, indicateurs et pièces classés au fil de l'eau, pas dans l'urgence avant l'audit."],
+               ["Repérer les bons financements","Consultations OPCO, appels à projets et marchés publics (BOAMP) triés selon vos formations."],
+               ["Alléger l'administratif","Convocations, attestations et suivi des présences préparés pour vous."]],
+    vocab:["Qualiopi","OPCO","BOAMP","CPF","Apprentissage","Référentiels"] },
+  siae: { titre:"Structures d'insertion (SIAE)",
+    objectifs:[["Suivre les parcours","Une vue claire des salariés en insertion, de leurs étapes et des freins levés."],
+               ["Préparer les sorties positives","Repérer à temps des offres durables et faire le lien avec les entreprises."],
+               ["Rendre des comptes sereinement","Données prêtes pour la DDETS et les financeurs, sans ressaisie."]],
+    vocab:["Chantiers","DDETS","Sorties positives","ACI / EI / ETTI","PMSMP","Dialogue de gestion"] },
+  asso: { titre:"Associations employeuses & FLE",
+    objectifs:[["Émarger sans papier","Feuilles de présence sur téléphone, signées en quelques secondes en atelier."],
+               ["Trouver des subventions","FSE+, FDVA et aides locales repérés selon votre projet et votre territoire."],
+               ["Montrer l'impact","Bilans lisibles pour les financeurs, notamment en quartiers prioritaires (QPV)."]],
+    vocab:["Émargement","QPV","FDVA","FSE+","Ateliers sociolinguistiques","Bilan financeur"] }
+};
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panel = document.getElementById('panel');
+function afficher(k){
+  const s = STRUCTURES[k];
+  panel.innerHTML =
+    `<div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-trait">` +
+    s.objectifs.map((o,i)=>`<div class="p-6"><p class="font-titre font-bold text-petrole text-sm">0${i+1}</p><h3 class="mt-1 text-lg">${o[0]}</h3><p class="mt-2 text-sm text-ardoise">${o[1]}</p></div>`).join('') +
+    `</div><div class="border-t border-trait px-6 py-4 text-sm"><span class="font-semibold">${s.titre} — vocabulaire :</span> <span class="text-ardoise">${s.vocab.join(' · ')}</span></div>`;
+  panel.setAttribute('aria-labelledby','tab-'+k);
+  tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>afficher(t.dataset.k));
+  t.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();afficher(n.dataset.k);
+  });
+});
+afficher('of');
+
+/* ===== Branchements : renseignez l'adresse de la démo interactive ici ===== */
+const URL_DEMO_TERRAIN = ""; // ex. "https://demo.arqoria.fr"
+
+function versContact(sujet, message){
+  document.getElementById('message').value = message || '';
+  document.getElementById('form-contact').dataset.sujet = sujet;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  document.getElementById('nom').focus({preventScroll:true});
+}
+document.getElementById('btn-terrain').addEventListener('click',()=>{
+  if(URL_DEMO_TERRAIN){ window.open(URL_DEMO_TERRAIN,'_blank','noopener'); return; }
+  versContact("Demande de démo du portail terrain","Bonjour, je souhaite accéder à la démo interactive du portail terrain.");
+});
+document.querySelectorAll('.sujet').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('form-contact').dataset.sujet = a.dataset.sujet;
+  document.getElementById('message').value = a.dataset.sujet + '.';
+}));
+
+/* ===== Formulaires : ouvrent la messagerie, rien n'est envoyé sans votre validation ===== */
+function mailto(sujet, corps){
+  location.href='mailto:contact@arqoria.fr?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
+}
+document.getElementById('form-voe').addEventListener('submit',e=>{
+  e.preventDefault();
+  const m=document.getElementById('voe-mail').value;
+  document.getElementById('voe-retour').textContent="Votre messagerie s'ouvre : validez l'e-mail pour recevoir l'exemple.";
+  mailto("Demande d'un exemple de fiche VOE","Bonjour, merci de m'envoyer un exemple de fiche VOE à l'adresse : "+m);
+});
+document.getElementById('form-contact').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(e.target);
+  mailto(e.target.dataset.sujet||'Contact via arqoria.fr', d.get('message')+"\n\n— "+d.get('nom')+" ("+d.get('email')+")");
+});
+</script>
 </body>
 </html>
