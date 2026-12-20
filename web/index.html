@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arqoria · Veille ESS &amp; Formation</title>
+<meta name="description" content="Veille automatisée des financements publics et marchés de formation / insertion — Alpes-Maritimes, PACA et national FSE+.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">Arqoria <span>· Veille ESS &amp; Formation</span></div>
+    <label class="vue-select">Vue
+      <select id="vue" aria-label="Choisir l'habillage">
+        <option value="insertion">Insertion &amp; FSE+</option>
+        <option value="cfa">CFA / Organisme de Formation</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 id="titre-vue"></h1>
+    <p id="sous-titre" class="muted"></p>
+    <p id="compteur" class="compteur" role="status"></p>
+    <p id="demo-note" class="note" hidden>Données de démonstration : renseignez <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> en haut de <code>app.js</code> pour afficher les opportunités réelles.</p>
+  </section>
+
+  <section class="barre" aria-label="Actions">
+    <div class="seg" role="group" aria-label="Mode d'affichage">
+      <button type="button" id="mode-tableau" aria-pressed="true">Tableau</button>
+      <button type="button" id="mode-echeancier" aria-pressed="false">Échéancier</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btn-memo">Copier le mémo équipe</button>
+      <button type="button" class="btn" id="btn-csv">Exporter en CSV</button>
+      <button type="button" class="btn primaire" id="btn-qualiopi" hidden>Exporter preuve de veille Qualiopi</button>
+    </div>
+  </section>
+
+  <section id="liste" aria-live="polite"></section>
+</main>
+
+<dialog id="dossier" aria-labelledby="dossier-titre">
+  <div class="dlg-head"><h2 id="dossier-titre"></h2><button type="button" class="x" id="dossier-close" aria-label="Fermer">&times;</button></div>
+  <div class="dlg-body" id="dossier-body"></div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" id="dossier-copy">Copier la note de cadrage</button>
+    <button type="button" class="btn primaire" id="dossier-fermer">Fermer</button>
+  </div>
+</dialog>
+
+<footer class="wrap pied">
+  <p>Licence Ouverte Etalab 2.0 — Sources officielles : BOAMP, fse.gouv.fr &amp; Aides-territoires</p>
+  <p class="muted">Les statuts sont enregistrés uniquement dans votre navigateur.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

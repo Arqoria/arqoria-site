@@ -1,0 +1,41 @@
+name: Veille quotidienne
+on:
+  schedule:
+    # 06:00 et 07:00 UTC : l'étape "garde" ne laisse passer que celui qui tombe à 08h00 heure de Paris (été/hiver)
+    - cron: "0 6 * * *"
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Garde 08h Paris
+        id: garde
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=Europe/Paris date +%H)" = "08" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Pas 08h à Paris : on passe."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.garde.outputs.go == 'true'
+      - uses: actions/setup-python@v5
+        if: steps.garde.outputs.go == 'true'
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Installer
+        if: steps.garde.outputs.go == 'true'
+        run: pip install -r requirements.txt
+      - name: Lancer la veille
+        if: steps.garde.outputs.go == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          AT_API_KEY: ${{ secrets.AT_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python main.py
