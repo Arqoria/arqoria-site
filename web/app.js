@@ -1,7 +1,7 @@
 /* Arqoria · Veille ESS & Formation — front vanilla.
    Lecture seule via la RPC publique ; ne JAMAIS mettre la clé service_role ici. */
-const SUPABASE_URL = "";        // ex. https://xxxx.supabase.co
-const SUPABASE_ANON_KEY = "";   // clé publique "anon"
+const SUPABASE_URL = "https://pldsrrikpsestmbrxtkg.supabase.co";        // ex. https://xxxx.supabase.co
+const SUPABASE_ANON_KEY = "sb_publishable_W1xCcoHDX607su9LgP4aFg_1EejC2RE";   // clé publique "anon"
 
 const VUES = {
   insertion: { rpc: "insertion_fse", titre: "Insertion & FSE+", sous: "Appels FSE+, marchés d'accompagnement social et d'insertion, aides pertinentes — Alpes-Maritimes, PACA, national.", cfa: false },
