@@ -46,7 +46,7 @@
     <div class="lg:col-span-7">
       <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-4">Arqoria Collectifs · Outils métier sur mesure</p>
       <h1 class="text-4xl sm:text-5xl lg:text-[3.1rem] leading-[1.08] text-encre">Votre organisation a ses méthodes. Vos outils doivent s'y adapter.</h1>
-      <p class="mt-6 text-lg text-ardoise max-w-xl">Nous concevons des applications métier et automatisons vos processus administratifs pour les organismes de formation, structures d'insertion (SIAE) et associations — sans usine à gaz.</p>
+      <p class="mt-6 text-lg text-ardoise max-w-xl">Nous concevons des applications métier sur mesure et automatisons vos processus administratifs pour les organismes de formation, structures d'insertion (SIAE) et associations — sans usine à gaz.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#demos" class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Voir les réalisations</a>
         <a href="#contact" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold px-6 py-3 transition-colors">Parler de votre structure</a>
@@ -54,10 +54,10 @@
     </div>
     <aside class="lg:col-span-5" aria-label="Repères">
       <div class="border border-trait rounded-lg bg-perle divide-y divide-trait">
-        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Approche</span><span class="font-titre font-bold text-xl text-petrole text-right">100 % sur mesure</span></div>
-        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Saisie mobile terrain</span><span class="font-titre font-bold text-xl text-petrole text-right">&lt; 20 sec</span></div>
-        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Hébergement données</span><span class="font-titre font-bold text-xl text-petrole text-right">Europe (UE)</span></div>
-        <div class="p-5 flex items-baseline justify-between gap-4"><span class="text-sm text-ardoise">Données revendues</span><span class="font-titre font-bold text-xl text-petrole text-right">0 %</span></div>
+        <div class="p-5 flex items-start justify-between gap-6"><span class="text-sm text-ardoise shrink-0 pt-0.5">Conception</span><span class="font-titre font-bold text-base text-petrole text-right">100 % adaptée à vos process</span></div>
+        <div class="p-5 flex items-start justify-between gap-6"><span class="text-sm text-ardoise shrink-0 pt-0.5">Double saisie</span><span class="font-titre font-bold text-base text-petrole text-right">Une seule collecte, des données réutilisées</span></div>
+        <div class="p-5 flex items-start justify-between gap-6"><span class="text-sm text-ardoise shrink-0 pt-0.5">Prise en main</span><span class="font-titre font-bold text-base text-petrole text-right">Simple pour les équipes, mobile sur le terrain</span></div>
+        <div class="p-5 flex items-start justify-between gap-6"><span class="text-sm text-ardoise shrink-0 pt-0.5">Liberté</span><span class="font-titre font-bold text-base text-petrole text-right">Pas de licence par utilisateur</span></div>
       </div>
     </aside>
   </div>
@@ -66,15 +66,22 @@
 <!-- VOTRE STRUCTURE -->
 <section id="structures" class="bg-perle border-b border-trait">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-12">
-    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6">
-      <h2 class="text-2xl sm:text-3xl">Votre structure</h2>
-      <div role="tablist" aria-label="Type de structure" class="flex gap-6 border-b border-trait overflow-x-auto overflow-y-hidden max-w-full">
-        <button role="tab" id="tab-of" data-k="of" aria-selected="true" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">OF &amp; CFA</button>
-        <button role="tab" id="tab-siae" data-k="siae" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Insertion / SIAE</button>
-        <button role="tab" id="tab-asso" data-k="asso" aria-selected="false" tabindex="-1" aria-controls="panel" class="tab -mb-px whitespace-nowrap pb-3 border-b-2 border-transparent font-semibold text-ardoise hover:text-petrole">Associations &amp; FLE</button>
-      </div>
+    <h2 class="text-2xl sm:text-3xl">Votre structure</h2>
+    <p class="mt-2 text-ardoise max-w-xl">Trois contextes, un même point de départ : vos situations de travail réelles.</p>
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="bg-white border border-trait rounded-lg p-6">
+        <h3 class="text-xl text-petrole">Organismes de formation &amp; CFA</h3>
+        <p class="mt-3 text-ardoise">Faciliter le suivi des apprenants, des émargements et des preuves Qualiopi, tout en centralisant la veille marchés et OPCO.</p>
+      </article>
+      <article class="bg-white border border-trait rounded-lg p-6">
+        <h3 class="text-xl text-petrole">Structures d'insertion (SIAE)</h3>
+        <p class="mt-3 text-ardoise">Simplifier la saisie terrain, le suivi des parcours et la consolidation des données utiles aux bilans FSE+ et DDETS.</p>
+      </article>
+      <article class="bg-white border border-trait rounded-lg p-6">
+        <h3 class="text-xl text-petrole">Associations employeuses &amp; FLE</h3>
+        <p class="mt-3 text-ardoise">Fluidifier les émargements mobiles, les bilans d'activité et la veille des financements CAF et FDVA.</p>
+      </article>
     </div>
-    <div id="panel" role="tabpanel" tabindex="0" aria-live="polite" class="bg-white border border-trait rounded-lg"></div>
   </div>
 </section>
 
@@ -83,16 +90,16 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 lg:pt-16 pb-2">
     <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Cas d'usage &amp; réalisations</p>
     <h2 class="text-3xl sm:text-4xl">Exemples de réalisations sur mesure</h2>
-    <p class="mt-3 text-ardoise max-w-xl">Arqoria ne vend pas de logiciels figés : ces démonstrateurs illustrent ce que nous pouvons concevoir et adapter à vos propres processus.</p>
+    <p class="mt-3 text-ardoise max-w-xl">Arqoria ne vend pas de logiciels figés : nous adaptons ces briques aux processus de chaque structure. Les démonstrateurs ci-dessous en donnent un aperçu.</p>
   </div>
 
   <!-- 01 : Application métier (texte gauche / aperçu droite) -->
   <div class="border-b border-trait">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
-        <p class="font-titre font-bold text-petrole text-sm">01 · Application métier sur mesure</p>
-        <h3 class="mt-2 text-2xl sm:text-3xl">Du téléphone de l'animateur au bilan du financeur, sans ressaisie.</h3>
-        <p class="mt-4 text-ardoise">Suivi d'activité des ateliers, émargement sur mobile en quelques secondes et génération automatique des bilans attendus par vos financeurs (FSE+, QPV, Qualiopi) : une application construite autour de votre façon de travailler.</p>
+        <p class="font-titre font-bold text-ardoise text-sm tracking-wider">01</p>
+        <h3 class="mt-2 text-2xl font-bold text-petrole">Portail métier &amp; Suivi terrain</h3>
+        <p class="mt-3 text-lg text-ardoise">Émargement mobile, suivi d'activité et consolidation des données pour les bilans financeurs (FSE+, QPV, Qualiopi), sans ressaisie.</p>
         <button id="btn-terrain" type="button" class="mt-6 rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold px-6 py-3 transition-colors">Lancer la démo interactive</button>
       </div>
       <div class="lg:col-span-7">
@@ -139,9 +146,9 @@
   <div class="bg-perle border-b border-trait">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 lg:order-2">
-        <p class="font-titre font-bold text-petrole text-sm">02 · Automatisation documentaire &amp; routage interne</p>
-        <h3 class="mt-2 text-2xl sm:text-3xl">Transformer des flux bruts en fiches prêtes à diffuser.</h3>
-        <p class="mt-4 text-ardoise">Exemple concret (VOE) : tri automatique selon des critères métier stricts, mise en page instantanée en fiche PDF A4 avec QR code et distribution ciblée aux bonnes équipes. Transposable à vos attestations, convocations, fiches stagiaires ou dossiers.</p>
+        <p class="font-titre font-bold text-ardoise text-sm tracking-wider">02</p>
+        <h3 class="mt-2 text-2xl font-bold text-petrole">Production automatique de fiches PDF &amp; routage interne</h3>
+        <p class="mt-3 text-lg text-ardoise">Démonstration VOE : tri strict des données entrantes, génération de fiches PDF A4 avec QR code et diffusion ciblée aux équipes — transposable aux attestations, convocations ou dossiers.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <button type="button" data-voe="fiche1" class="voe-open rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Consulter les fiches PDF générées</button>
           <button type="button" data-voe="flux" class="voe-open rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-5 py-2.5 transition-colors">Voir le flux automatisé</button>
@@ -188,9 +195,9 @@
   <div class="border-b border-trait">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 min-w-0">
-        <p class="font-titre font-bold text-petrole text-sm">03 · Centralisation multi-guichets &amp; échéancier</p>
-        <h3 class="mt-2 text-2xl sm:text-3xl">Un seul tableau de pilotage pour des guichets éclatés.</h3>
-        <p class="mt-4 text-ardoise">Les appels sont dispersés entre FSE+, Aides-territoires, BOAMP et d'autres portails. Nous croisons ces sources, les rattachons à votre activité et à votre territoire, puis les consolidons dans un échéancier unique des dates limites — ce qu'une alerte isolée ne fait pas.</p>
+        <p class="font-titre font-bold text-ardoise text-sm tracking-wider">03</p>
+        <h3 class="mt-2 text-2xl font-bold text-petrole">Centralisation multi-guichets &amp; échéancier</h3>
+        <p class="mt-3 text-lg text-ardoise">Croisement des sources éclatées (FSE+, Aides-territoires, BOAMP) et tableau de suivi des dates limites : ce qu'une alerte isolée ne fait pas.</p>
         <ul class="mt-5 space-y-2 text-sm text-ardoise">
           <li class="flex gap-2"><span class="text-petrole font-bold">—</span> Croisement de sources éclatées en une seule vue</li>
           <li class="flex gap-2"><span class="text-petrole font-bold">—</span> Tableau de pilotage des dates limites et des statuts</li>
@@ -238,24 +245,15 @@
   </div>
 </section>
 
-<!-- APPROCHE -->
-<section id="approche" class="bg-perle border-b border-trait">
+<!-- CE QUE NOUS METTONS EN PLACE -->
+<section id="engagements" class="bg-perle border-b border-trait">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16">
-    <div class="grid lg:grid-cols-12 gap-10">
-      <div class="lg:col-span-5">
-        <p class="text-sm font-semibold text-petrole uppercase tracking-wider mb-2">Approche Arqoria</p>
-        <h2 class="text-3xl sm:text-4xl">Né du terrain, construit pour durer.</h2>
-      </div>
-      <div class="lg:col-span-7 text-ardoise space-y-4 max-w-xl">
-        <p>J'ai accompagné des publics, des équipes et monté des dossiers de financement européens. Partout, le même constat : des professionnels engagés qui passent leurs soirées sur des tableaux et des justificatifs plutôt qu'auprès des personnes qu'ils servent.</p>
-        <p>Arqoria est ma réponse : peu d'outils, bien faits, pensés avec vous et pour vos contraintes réelles.</p>
-        <p class="font-titre font-bold text-encre pt-2">Le fondateur d'Arqoria<span class="block font-sans font-normal text-sm text-ardoise">Accompagnement, ingénierie de projets, dossiers européens</span></p>
-      </div>
-    </div>
-    <div class="mt-12 grid md:grid-cols-3 gap-px bg-trait border border-trait rounded-lg overflow-hidden">
-      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">01</p><h3 class="mt-1 text-lg">Sobriété</h3><p class="mt-2 text-sm text-ardoise">Chaque outil fait une chose utile et la fait bien. Pas de fonctions inutiles, pas de formation interminable.</p></div>
-      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">02</p><h3 class="mt-1 text-lg">Propriété de vos données</h3><p class="mt-2 text-sm text-ardoise">Vos données vous appartiennent. Elles ne sont ni revendues ni réutilisées, et vous pouvez les récupérer à tout moment.</p></div>
-      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">03</p><h3 class="mt-1 text-lg">Conformité RGPD</h3><p class="mt-2 text-sm text-ardoise">Collecte limitée au nécessaire, accès maîtrisés, et une attention particulière aux informations de vos publics.</p></div>
+    <h2 class="text-3xl sm:text-4xl">Ce que nous mettons en place pour vous</h2>
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-trait border border-trait rounded-lg overflow-hidden">
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">01</p><h3 class="mt-1 text-lg">Un outil qui s'adapte à votre organisation</h3><p class="mt-2 text-sm text-ardoise">Pas de logiciel lourd à imposer, ni de processus à bouleverser pour rentrer dans un modèle standard.</p></div>
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">02</p><h3 class="mt-1 text-lg">Vous restez propriétaire</h3><p class="mt-2 text-sm text-ardoise">Vos outils et vos données ne sont pas enfermés dans une solution propriétaire Arqoria.</p></div>
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">03</p><h3 class="mt-1 text-lg">Un cadre maîtrisé</h3><p class="mt-2 text-sm text-ardoise">Conception attentive au RGPD, hébergement européen selon les solutions retenues.</p></div>
+      <div class="bg-white p-6"><p class="font-titre font-bold text-petrole text-sm">04</p><h3 class="mt-1 text-lg">Une équipe accompagnée</h3><p class="mt-2 text-sm text-ardoise">Prise en main et accompagnement au déploiement.</p></div>
     </div>
   </div>
 </section>
@@ -300,52 +298,14 @@
   <div id="voe-body" class="flex-1 min-h-0 bg-perle overflow-auto"></div>
   <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-t border-trait shrink-0">
     <p id="voe-legende" class="text-xs text-ardoise"></p>
-    <div class="flex gap-2">
-      <a id="voe-ouvrir" target="_blank" rel="noopener" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-4 py-2 transition-colors">Ouvrir dans un onglet</a>
-      <a id="voe-telecharger" download class="rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-4 py-2 transition-colors">Télécharger</a>
+    <div class="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+      <a id="voe-ouvrir" target="_blank" rel="noopener" class="text-center rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-4 py-2.5 transition-colors">Ouvrir le PDF</a>
+      <a id="voe-telecharger" download class="text-center rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-4 py-2.5 transition-colors">Télécharger</a>
     </div>
   </div>
 </dialog>
 
 <script>
-/* ===== Onglets « Votre structure » ===== */
-const STRUCTURES = {
-  of: { titre:"Organismes de formation & CFA",
-    objectifs:[["Rester prêt pour Qualiopi","Preuves, indicateurs et pièces classés au fil de l'eau, pas dans l'urgence avant l'audit."],
-               ["Repérer les bons financements","Consultations OPCO, appels à projets et marchés publics (BOAMP) triés selon vos formations."],
-               ["Alléger l'administratif","Convocations, attestations et suivi des présences préparés pour vous."]],
-    vocab:["Qualiopi","OPCO","BOAMP","CPF","Apprentissage","Référentiels"] },
-  siae: { titre:"Structures d'insertion (SIAE)",
-    objectifs:[["Suivre les parcours","Une vue claire des salariés en insertion, de leurs étapes et des freins levés."],
-               ["Préparer les sorties positives","Repérer à temps des offres durables et faire le lien avec les entreprises."],
-               ["Rendre des comptes sereinement","Données prêtes pour la DDETS et les financeurs, sans ressaisie."]],
-    vocab:["Chantiers","DDETS","Sorties positives","ACI / EI / ETTI","PMSMP","Dialogue de gestion"] },
-  asso: { titre:"Associations employeuses & FLE",
-    objectifs:[["Émarger sans papier","Feuilles de présence sur téléphone, signées en quelques secondes en atelier."],
-               ["Trouver des subventions","FSE+, FDVA et aides locales repérés selon votre projet et votre territoire."],
-               ["Montrer l'impact","Bilans lisibles pour les financeurs, notamment en quartiers prioritaires (QPV)."]],
-    vocab:["Émargement","QPV","FDVA","FSE+","Ateliers sociolinguistiques","Bilan financeur"] }
-};
-const tabs = [...document.querySelectorAll('#structures [role="tab"]')];
-const panel = document.getElementById('panel');
-function afficher(k){
-  const s = STRUCTURES[k];
-  panel.innerHTML =
-    `<div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-trait">` +
-    s.objectifs.map((o,i)=>`<div class="p-6"><p class="font-titre font-bold text-petrole text-sm">0${i+1}</p><h3 class="mt-1 text-lg">${o[0]}</h3><p class="mt-2 text-sm text-ardoise">${o[1]}</p></div>`).join('') +
-    `</div><div class="border-t border-trait px-6 py-4 text-sm"><span class="font-semibold">${s.titre} — vocabulaire :</span> <span class="text-ardoise">${s.vocab.join(' · ')}</span></div>`;
-  panel.setAttribute('aria-labelledby','tab-'+k);
-  tabs.forEach(t=>{const on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
-}
-tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>afficher(t.dataset.k));
-  t.addEventListener('keydown',e=>{
-    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
-    const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();afficher(n.dataset.k);
-  });
-});
-afficher('of');
-
 /* ===== Branchements : renseignez l'adresse de la démo interactive ici ===== */
 const URL_DEMO_TERRAIN = ""; // ex. "https://demo.arqoria.fr"
 
@@ -385,7 +345,7 @@ function voeAfficher(k){
     ? `<iframe src="${d.src}#view=FitH" title="${d.legende}" class="w-full h-full min-h-[60vh] bg-white"></iframe>`
     : `<div class="p-4 sm:p-6 grid place-items-center min-h-full"><img src="${d.src}" alt="Schéma du flux automatisé VOE" class="max-w-full h-auto rounded border border-trait bg-white"></div>`;
   document.getElementById('voe-legende').textContent = d.legende;
-  document.getElementById('voe-ouvrir').href = d.src;
+  const ou = document.getElementById('voe-ouvrir'); ou.href = d.src; ou.textContent = d.type==='pdf' ? 'Ouvrir le PDF' : "Ouvrir l'image";
   const dl = document.getElementById('voe-telecharger'); dl.href = d.src; dl.setAttribute('download', d.src.split('/').pop());
 }
 function voeOuvrir(k){ voeAfficher(k); document.body.classList.add('overflow-hidden'); modal.showModal(); }
