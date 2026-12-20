@@ -1,0 +1,47 @@
+{
+  "boamp": {
+    "departements": ["6", "83", "13", "4", "5", "84"],
+    "departement_pilote": "6"
+  },
+  "fse": {
+    "regions": ["35", "53", "24"],
+    "pages": 3
+  },
+  "aides_territoires": {
+    "perimeter_id": "70974-provence-alpes-cote-d-azur",
+    "keywords": ["formation", "apprentissage", "insertion"],
+    "permanent_title_must_contain": ["centre de formation", "formation professionnelle"]
+  },
+  "exclude_keywords": [
+    "lait et sucre", "produits ambiants", "produits frais", "légumes", "denrées alimentaires",
+    "stockage et transport", "épicerie", "chocolat", "machines-outils", "dépannage et réparation",
+    "thermique et fluides", "transports urbains", "e-ctd", "chèques d'accompagnement", "voirie",
+    "gros œuvre", "nettoyage", "véhicules neufs", "quantique", "apprentissage automatique",
+    "juges", "médiathèques", "bibliothèques", "logements locatifs", "parc locatif",
+    "qualité de l'air", "solidarité à l'international", "patrimoine", "touristique",
+    "france services", "habitat", "barrages", "eau potable",
+    "produits divers", "petite enfance", "accueil du jeune enfant", "voile", "opérations internes"
+  ],
+  "views": {
+    "insertion_fse": {
+      "cpv_prefixes": ["853"],
+      "title_keywords_boamp": ["insertion", "siae", "atelier chantier"],
+      "keywords": [
+        "insertion professionnelle", "accompagnement vers l'emploi", "accompagnement socioprofessionnel",
+        "parcours d'autonomie", "siae", "iae", "atelier chantier", "innovation sociale",
+        "inclusion numérique", "jeunes", "ase", "dla", "prévention", "réussite éducative",
+        "action sociale", "animateurs socio-éducatifs"
+      ]
+    },
+    "cfa_of": {
+      "cpv_prefixes": ["80"],
+      "title_keywords_boamp": ["formation professionnelle", "qualification professionnelle", "bpjeps", "action de formation", "acquisition de formation", "formations"],
+      "keywords": [
+        "formation professionnelle", "action de formation", "qualification professionnelle", "apprentissage",
+        "enseignement et de formation professionnels", "centres d'excellence professionnelle",
+        "centre de formation", "cfa", "qualiopi", "bilan de compétences", "bpjeps", "remise à niveau",
+        "savoirs de base", "vae", "formations", "mobilité de courte durée"
+      ]
+    }
+  }
+}
