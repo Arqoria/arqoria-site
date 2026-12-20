@@ -57,7 +57,11 @@ def analyze(opps, config):
             kw_hit = _find(hay, vc["keywords"])
             ok = False
             if o["source"] == "boamp":
-                ok = bool(cpv_hit)                      # BOAMP : le CPV fait foi
+                ok = bool(cpv_hit)                      # BOAMP : le CPV fait foi...
+                if not ok:                              # ...sauf CPV absent/hors vue : mots-clés forts dans le titre
+                    title_hit = _find(o["title"].lower(), vc.get("title_keywords_boamp", []))
+                    if title_hit:
+                        ok, kw_hit = True, title_hit
             elif o["source"] == "fse":
                 ok = view == "insertion_fse"            # FSE+ non exclus -> insertion
             elif o["source"] == "aides_territoires":

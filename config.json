@@ -19,11 +19,13 @@
     "gros œuvre", "nettoyage", "véhicules neufs", "quantique", "apprentissage automatique",
     "juges", "médiathèques", "bibliothèques", "logements locatifs", "parc locatif",
     "qualité de l'air", "solidarité à l'international", "patrimoine", "touristique",
-    "france services", "habitat", "barrages", "eau potable"
+    "france services", "habitat", "barrages", "eau potable",
+    "produits divers", "petite enfance", "accueil du jeune enfant", "voile"
   ],
   "views": {
     "insertion_fse": {
       "cpv_prefixes": ["853"],
+      "title_keywords_boamp": ["insertion", "siae", "atelier chantier"],
       "keywords": [
         "insertion professionnelle", "accompagnement vers l'emploi", "accompagnement socioprofessionnel",
         "parcours d'autonomie", "siae", "iae", "atelier chantier", "innovation sociale",
@@ -33,6 +35,7 @@
     },
     "cfa_of": {
       "cpv_prefixes": ["80"],
+      "title_keywords_boamp": ["formation professionnelle", "qualification professionnelle", "bpjeps", "action de formation", "acquisition de formation", "formations"],
       "keywords": [
         "formation professionnelle", "action de formation", "qualification professionnelle", "apprentissage",
         "enseignement et de formation professionnels", "centres d'excellence professionnelle",
