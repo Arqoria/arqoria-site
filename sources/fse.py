@@ -29,6 +29,53 @@ def _dt(value):
         return None
 
 
+REGION_PREFIX = re.compile(r"^\s*(PACA|Provence-Alpes-Côte d['’]Azur|Volet national|National|France entière)\s*_+\s*", re.I)
+HEADER_STARTS = ("publié", "clôturé", "clôture", "informations générales", "éligibilité", "objectifs", "date limite",
+                 "ouvert", "en cours", "territoire", "porteurs", "public", "financement", "contact")
+DATE_RANGE = re.compile(r"^\s*(du\s+)?\d.*\bau\b\s*\d.*$", re.I)
+
+
+def clean_title(title):
+    """« PACA_ Accompagnement… » -> « PACA — Accompagnement… » ; idem « Volet national_ … »."""
+    t = clean_text(title)
+    m = REGION_PREFIX.match(t)
+    if m:
+        t = f"{m.group(1)} — " + t[m.end():]
+    else:   # repli : premier « _ » suivi d'une espace dans les 50 premiers caractères
+        t = re.sub(r"^(.{2,50}?)\s*_\s+", r"\1 — ", t, count=1)
+    return re.sub(r"\s*_\s+", " — ", t).strip()
+
+
+def _is_header(text):
+    """Intitulés de rubrique, mentions de statut et plages « Du … au … » : pas du contenu de description."""
+    t = text.strip()
+    low = t.lower()
+    if len(t) < 60 and (low.startswith(HEADER_STARTS) or DATE_RANGE.match(t)):
+        return True
+    return bool(DATE_RANGE.match(t) and len(t) < 90)
+
+
+def _extract_detail(html):
+    """Texte de description de l'appel : paragraphes de contenu uniquement (hors en-têtes, dates, modales)."""
+    soup = BeautifulSoup(html, "html.parser")
+    for sel in NOISE_SELECTORS:
+        for el in soup.select(sel):
+            el.decompose()
+    root = soup.find("main") or soup
+    parts, size = [], 0
+    for el in root.find_all("p"):
+        t = clean_text(el.get_text(" "))
+        if len(t) < 60 or _is_header(t) or any(p in t.lower() for p in NOISE_PHRASES):
+            continue
+        if t in parts:
+            continue
+        parts.append(t)
+        size += len(t)
+        if size >= 1500:
+            break
+    return " ".join(parts)
+
+
 def _detail_text(url):
     try:
         r = requests.get(url, headers=HEADERS, timeout=30)
@@ -36,17 +83,7 @@ def _detail_text(url):
     except requests.RequestException as exc:
         log.warning("FSE+ : détail indisponible (%s) : %s", url, exc)
         return ""
-    soup = BeautifulSoup(r.text, "html.parser")
-    for sel in NOISE_SELECTORS:
-        for el in soup.select(sel):
-            el.decompose()
-    root = soup.find("main") or soup
-    parts = []
-    for el in root.find_all(["p", "li", "h2", "h3"]):
-        t = clean_text(el.get_text(" "))
-        if t and not any(p in t.lower() for p in NOISE_PHRASES):
-            parts.append(t)
-    return " ".join(parts)
+    return _extract_detail(r.text)
 
 
 def collect(config):
@@ -79,9 +116,10 @@ def collect(config):
                 if deadline is None or deadline < now:
                     continue   # sans échéance lisible ou échue : écarté
                 found[url] = {
-                    "title": clean_text(a.get_text(" ")), "url": url, "published": published,
+                    "title": clean_title(a.get_text(" ")), "url": url, "published": published,
                     "deadline": deadline, "territory": TERRITORY.get(region, "National"),
-                    "desc": clean_text((card.select_one(".fr-card__desc") or card).get_text(" ")),
+                    "desc": "" if _is_header(clean_text((card.select_one(".fr-card__desc") or card).get_text(" ")))
+                            else clean_text((card.select_one(".fr-card__desc") or card).get_text(" ")),
                 }
             time.sleep(0.5)
     out = []

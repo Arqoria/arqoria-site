@@ -30,8 +30,9 @@ def _existing_ids(base, headers):
         start += 1000
 
 
-def save(opps):
-    """Upsert ; retourne la liste des VRAIES nouveautés (ids absents avant l'appel)."""
+def save(opps, rejected_ids=()):
+    """Upsert ; retourne la liste des VRAIES nouveautés (ids absents avant l'appel).
+    rejected_ids : ids collectés ce jour mais désormais exclus/hors périmètre -> is_active = false."""
     base, headers = _conf()
     known = _existing_ids(base, headers)
     now = datetime.now(timezone.utc).isoformat()
@@ -48,4 +49,15 @@ def save(opps):
                        json={"is_active": False, "updated_at": now},
                        headers={**headers, "Prefer": "return=minimal"}, timeout=60)
     r.raise_for_status()
+    # Lignes déjà en base mais devenues exclues (règles durcies) : désactivation, sans suppression
+    kept_ids = {o["id"] for o in opps}
+    to_off = sorted((set(rejected_ids) & known) - kept_ids)
+    for i in range(0, len(to_off), 100):
+        chunk = ",".join('"' + x.replace('"', "") + '"' for x in to_off[i:i + 100])
+        r = requests.patch(f"{base}/opportunities", params={"id": f"in.({chunk})", "is_active": "eq.true"},
+                           json={"is_active": False, "updated_at": now},
+                           headers={**headers, "Prefer": "return=minimal"}, timeout=60)
+        r.raise_for_status()
+    if to_off:
+        log.info("%d ligne(s) devenue(s) exclue(s) désactivée(s).", len(to_off))
     return [o for o in opps if o["id"] not in known]

@@ -51,6 +51,8 @@ dialog::backdrop{background:rgba(15,23,42,.5)}
 .dlg-body table{width:100%;border-collapse:collapse}
 .dlg-body td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .dlg-body td:first-child{white-space:nowrap;font-weight:600;width:1%}
+.dlg-body h3 small{display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400;font-size:12px;color:var(--mut)}
+.prio{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--warn-bg);color:var(--warn)}
 .dlg-body ul{margin:0;padding:0;list-style:none}
 .dlg-body li{padding:3px 0}
 .dlg-body textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:10px}

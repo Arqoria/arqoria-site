@@ -75,7 +75,7 @@ function carte(o) {
     <div class="meta"><span class="badge ${o.complexity === "Lourd" ? "lourd" : ""}">${esc(o.category_badge)}</span>
       <span>${esc(o.territory)}</span><span>${esc(o.issuer)}</span>
       <span>Échéance : <strong>${fmtDate(o.deadline)}</strong></span><span>Montage ${esc((o.complexity || "").toLowerCase())}</span> ${urgence(o)}</div>
-    ${o.summary ? `<p class="resume">${esc(o.summary)}</p>` : ""}
+    <p class="resume">${esc(o.summary || "Détails complets et pièces de consultation disponibles sur l'avis officiel.")}</p>
     ${crit ? `<div class="crit">Critères : ${crit}</div>` : ""}
     <div class="pied-carte">
       <a href="${esc(o.url)}" target="_blank" rel="noopener">Source officielle</a>${dce}
@@ -119,14 +119,16 @@ function planning(o) {
 }
 function note(o) {
   const j = jours(o.deadline);
-  return `NOTE DE CADRAGE — ${o.title}\nType : ${o.category_badge} (montage ${(o.complexity || "").toLowerCase()})\nÉmetteur : ${o.issuer}\nTerritoire : ${o.territory}\nÉchéance : ${fmtDate(o.deadline)}${j !== null ? ` (J-${j})` : ""}\nCritères repérés : ${(o.matched_criteria || []).join(", ") || "—"}\nLien officiel : ${o.url}${o.dce_url ? `\nDCE : ${o.dce_url}` : ""}\n\nÀ trancher : intérêt stratégique ? capacité de production ? partenaires à mobiliser ? décision Go/No-Go le ${planning(o)[0] ? planning(o)[0].date.toLocaleDateString("fr-FR") : "—"}.`;
+  return `NOTE DE CADRAGE — ${o.title}\nType : ${o.category_badge} (montage ${(o.complexity || "").toLowerCase()})\nÉmetteur : ${o.issuer}\nTerritoire : ${o.territory}\nÉchéance : ${fmtDate(o.deadline)}${j !== null ? ` (J-${j})` : ""}\nCritères repérés : ${(o.matched_criteria || []).join(", ") || "—"}\nLien officiel : ${o.url}${o.dce_url ? `\nDCE : ${o.dce_url}` : ""}\n\nÀ trancher : intérêt stratégique ? capacité de production ? partenaires à mobiliser ? décision Go/No-Go ${planning(o)[0] ? (planning(o)[0].passe ? "dès aujourd'hui" : "le " + planning(o)[0].date.toLocaleDateString("fr-FR")) : "à planifier"}.`;
 }
 function ouvrirDossier(id) {
   const o = trouver(id); if (!o) return;
   $("#dossier-titre").textContent = o.title;
-  const plan = planning(o).map((e) => `<tr><td>${e.date.toLocaleDateString("fr-FR")}</td><td>${esc(e.label)}${e.passe ? " <em>(date déjà passée)</em>" : ""}</td></tr>`).join("");
-  $("#dossier-body").innerHTML = `<h3>Rétroplanning</h3>${plan ? `<table>${plan}</table>` : "<p>Pas d'échéance connue : planning impossible.</p>"}
-    <h3>Pièces à réunir</h3><ul>${CHECK[typeDossier(o)].map((c, i) => `<li><label><input type="checkbox" data-chk="${esc(o.id)}-${i}" ${localStorage.getItem("chk_" + o.id + "-" + i) ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul>
+  const plan = planning(o).map((e) => e.passe
+    ? `<tr><td>Dès aujourd'hui</td><td>${esc(e.label)} <span class="prio">Prioritaire</span></td></tr>`
+    : `<tr><td>${e.date.toLocaleDateString("fr-FR")}</td><td>${esc(e.label)}</td></tr>`).join("");
+  $("#dossier-body").innerHTML = `<h3>Rétroplanning indicatif de montage</h3>${plan ? `<table>${plan}</table>` : "<p>Pas d'échéance connue : planning impossible.</p>"}
+    <h3>Socle administratif standard <small>(selon la procédure — vérifier les pièces spécifiques au DCE / règlement)</small></h3><ul>${CHECK[typeDossier(o)].map((c, i) => `<li><label><input type="checkbox" data-chk="${esc(o.id)}-${i}" ${localStorage.getItem("chk_" + o.id + "-" + i) ? "checked" : ""}> ${esc(c)}</label></li>`).join("")}</ul>
     <h3>Note de cadrage</h3><textarea id="note-txt" readonly>${esc(note(o))}</textarea>`;
   $("#dossier").dataset.id = id;
   $("#dossier").showModal();

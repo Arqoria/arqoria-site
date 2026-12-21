@@ -65,7 +65,7 @@ def main():
         log.error("Toutes les sources ont échoué : aucune écriture.")
         return 1
     import storage, notifier
-    new = storage.save(kept)
+    new = storage.save(kept, [o["id"] for o, _ in rejected])
     log.info("%d retenues, %d nouveautés.", len(kept), len(new))
     notifier.notify(new)
     return 0

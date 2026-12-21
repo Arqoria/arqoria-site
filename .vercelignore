@@ -1,0 +1,7 @@
+# Le site vitrine Vercel ne doit pas exposer l'outil de veille
+config.json
+*.py
+requirements.txt
+sources/
+.github/
+.env.example
