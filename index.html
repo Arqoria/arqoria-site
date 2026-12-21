@@ -81,21 +81,33 @@
     <h2 class="text-3xl sm:text-4xl max-w-3xl">Des situations courantes, avant de parler d'outils.</h2>
     <p class="mt-3 text-ardoise max-w-2xl">Ces situations ne remettent pas en cause le travail de vos équipes — elles montrent souvent que les outils ne suivent plus la réalité de votre fonctionnement.</p>
     <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <article class="rounded-lg border border-trait bg-white p-6">
-        <h3 class="text-lg text-encre">Informations dispersées</h3>
-        <p class="mt-2 text-sm text-ardoise">Dossiers, documents, données et échanges répartis entre plusieurs fichiers et outils.</p>
+      <article class="rounded-lg border border-trait bg-white overflow-hidden">
+        <img src="assets/prob-dispersed.jpg" alt="Documents papier et ordinateur portable sur un bureau" loading="lazy" width="1920" height="1280" class="h-32 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-lg text-encre">Informations dispersées</h3>
+          <p class="mt-2 text-sm text-ardoise">Dossiers, documents, données et échanges répartis entre plusieurs fichiers et outils.</p>
+        </div>
       </article>
-      <article class="rounded-lg border border-trait bg-white p-6">
-        <h3 class="text-lg text-encre">Manipulations répétées</h3>
-        <p class="mt-2 text-sm text-ardoise">Saisies, vérifications et relances manuelles qui mobilisent inutilement du temps d'équipe.</p>
+      <article class="rounded-lg border border-trait bg-white overflow-hidden">
+        <img src="assets/prob-repetitive.jpg" alt="Saisie manuelle sur un ordinateur portable" loading="lazy" width="1920" height="1280" class="h-32 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-lg text-encre">Manipulations répétées</h3>
+          <p class="mt-2 text-sm text-ardoise">Saisies, vérifications et relances manuelles qui mobilisent inutilement du temps d'équipe.</p>
+        </div>
       </article>
-      <article class="rounded-lg border border-trait bg-white p-6">
-        <h3 class="text-lg text-encre">Échéances difficiles à suivre</h3>
-        <p class="mt-2 text-sm text-ardoise">Financements, appels à projets et obligations de suivi qui exigent une veille constante.</p>
+      <article class="rounded-lg border border-trait bg-white overflow-hidden">
+        <img src="assets/prob-deadlines.jpg" alt="Calendrier mural avec dates entourées" loading="lazy" width="1920" height="1280" class="h-32 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-lg text-encre">Échéances difficiles à suivre</h3>
+          <p class="mt-2 text-sm text-ardoise">Financements, appels à projets et obligations de suivi qui exigent une vigilance constante.</p>
+        </div>
       </article>
-      <article class="rounded-lg border border-trait bg-white p-6">
-        <h3 class="text-lg text-encre">Consolidations manuelles</h3>
-        <p class="mt-2 text-sm text-ardoise">Données issues de plusieurs sources à rassembler et retraiter à la main pour produire vos bilans.</p>
+      <article class="rounded-lg border border-trait bg-white overflow-hidden">
+        <img src="assets/prob-consolidation.jpg" alt="Calculatrice et tableaux de bilans sur un bureau" loading="lazy" width="1920" height="1280" class="h-32 w-full object-cover">
+        <div class="p-6">
+          <h3 class="text-lg text-encre">Consolidations manuelles</h3>
+          <p class="mt-2 text-sm text-ardoise">Données issues de plusieurs sources à rassembler et retraiter à la main pour produire vos bilans.</p>
+        </div>
       </article>
     </div>
   </div>
@@ -250,39 +262,27 @@
     </div>
   </div>
 
-  <!-- 03 : Veille multi-guichets (texte gauche / aperçu droite) -->
+  <!-- 03 : Veille des financements et marchés publics (VAM) -->
   <div class="border-b border-trait">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 min-w-0">
         <span class="inline-block mb-3 rounded-full bg-petrole-50 text-petrole text-xs font-semibold px-3 py-1">Capter &amp; Détecter</span>
-        <h3 class="text-2xl font-bold text-[#0F4C5C]">Veille des financements et marchés publics</h3>
+        <h3 class="text-2xl font-bold text-[#0F4C5C]">Veille des financements et marchés publics (VAM)</h3>
         <p class="mt-3 text-base text-[#475569]">Centraliser les opportunités, identifier les échéances et organiser leur suivi.</p>
-        <a href="web/index.html?vue=insertion" target="_blank" rel="noopener" class="mt-6 inline-flex rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors">Consulter la veille en direct</a>
-        <p class="mt-3 text-xs text-ardoise">Le récapitulatif automatisé par e-mail est en cours d'ajout.</p>
+        <div class="mt-6 flex flex-wrap items-start gap-3">
+          <button type="button" class="vam-open rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-5 py-2.5 transition-colors" data-vam="vam2" aria-haspopup="dialog">Consulter les aperçus</button>
+          <button type="button" id="btn-vam" class="rounded-md border border-trait bg-white hover:border-petrole hover:text-petrole font-semibold text-sm px-5 py-2.5 transition-colors">Demander un essai de la veille</button>
+        </div>
+        <p class="mt-3 text-xs text-ardoise">Capture issue de l'outil en cours de développement (sources publiques FSE+, Aides-territoires, BOAMP · envoi automatique par e-mail à venir).</p>
       </div>
       <div class="lg:col-span-7 min-w-0">
-        <div class="rounded-lg border border-trait shadow-sm bg-white overflow-hidden">
-          <div class="flex items-center justify-between px-5 h-12 border-b border-trait">
-            <p class="font-titre font-bold text-sm">Derniers appels détectés</p>
-            <span class="text-xs text-ardoise">Données fictives</span>
-          </div>
-          <table class="w-full text-sm block sm:table">
-              <thead class="hidden sm:table-header-group"><tr class="text-left text-xs uppercase tracking-wider text-ardoise bg-perle">
-                <th class="px-5 py-3 font-semibold">Dispositif</th><th class="px-3 py-3 font-semibold">Financeur &amp; Zone</th><th class="px-3 py-3 font-semibold whitespace-nowrap">Date limite</th><th class="px-5 py-3 font-semibold">Statut</th>
-              </tr></thead>
-              <tbody class="block sm:table-row-group divide-y divide-trait">
-                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Parcours vers l'emploi des publics éloignés</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">FSE+</span><span class="block text-xs xl:whitespace-nowrap">Région Sud / PACA</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">15 janv. 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-amber-50 text-amber-800 border-amber-200">Clôture proche</span></td></tr>
-                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Ateliers sociolinguistiques en QPV</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">Aides-territoires</span><span class="block text-xs xl:whitespace-nowrap">Alpes-Maritimes (06)</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">12 févr. 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
-                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Accord-cadre de formation linguistique</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">BOAMP</span><span class="block text-xs xl:whitespace-nowrap">National</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">4 mars 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
-                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Fonctionnement et innovation associative</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">FDVA</span><span class="block text-xs xl:whitespace-nowrap">National</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">26 mars 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-emerald-50 text-emerald-800 border-emerald-200">Ouvert</span></td></tr>
-                <tr class="block sm:table-row px-5 py-4 sm:p-0"><td class="block sm:table-cell sm:px-5 sm:py-4 font-semibold">Chantiers d'insertion — appel 2027</td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 text-ardoise"><span class="font-medium text-encre">DDETS</span><span class="block text-xs xl:whitespace-nowrap">Alpes-Maritimes (06)</span></td><td class="block sm:table-cell sm:px-3 sm:py-4 pt-1 whitespace-nowrap">Avril 2027</td><td class="block sm:table-cell sm:px-5 sm:py-4 pt-2"><span class="inline-block whitespace-nowrap text-xs font-semibold rounded-full px-2.5 py-1 border bg-slate-100 text-slate-700 border-trait">À venir</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <button type="button" data-vam="vam2" aria-haspopup="dialog" aria-label="Agrandir l'aperçu de la veille" class="vam-open group relative block w-full text-left bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <img src="assets/fiche-vam-2.jpg" alt="Capture de l'outil de veille : échéancier des appels à projets FSE+ avec urgence, critères repérés et statut" loading="lazy" width="1918" height="991" class="block w-full h-auto">
+          <span class="absolute bottom-3 left-3 rounded-md bg-petrole group-hover:bg-petrole-dark text-white text-xs font-semibold px-3 py-1.5 shadow-sm transition-colors">Voir en grand</span>
+        </button>
       </div>
     </div>
-
+  </div>
 </section>
 
 <!-- MÉTHODE -->
@@ -375,6 +375,29 @@
   </div>
 </dialog>
 
+<!-- MODALE VAM : aperçus de la veille -->
+<dialog id="vam-modal" aria-labelledby="vam-titre" class="p-0 m-auto rounded-lg border border-trait shadow-2xl bg-white text-encre w-[min(96vw,1200px)] max-w-none h-[90vh] max-h-none open:flex flex-col backdrop:bg-encre/50">
+  <div class="flex items-center justify-between gap-3 px-4 sm:px-5 h-14 border-b border-trait shrink-0">
+    <h2 id="vam-titre" class="text-base sm:text-lg">Veille des financements et marchés publics · aperçus</h2>
+    <button type="button" id="vam-close" aria-label="Fermer la fenêtre" class="w-9 h-9 grid place-items-center rounded-md text-ardoise hover:bg-perle hover:text-encre text-xl leading-none">&times;</button>
+  </div>
+  <div role="tablist" aria-label="Choisir un aperçu" class="flex gap-5 px-4 sm:px-5 border-b border-trait overflow-x-auto overflow-y-hidden shrink-0">
+    <button role="tab" id="vam-tab-vam2" data-vam-tab="vam2" aria-controls="vam-zone" class="tab -mb-px whitespace-nowrap py-3 border-b-2 border-transparent text-sm font-semibold text-ardoise hover:text-petrole" aria-selected="true">Insertion &amp; FSE+</button>
+    <button role="tab" id="vam-tab-vam1" data-vam-tab="vam1" aria-controls="vam-zone" tabindex="-1" class="tab -mb-px whitespace-nowrap py-3 border-b-2 border-transparent text-sm font-semibold text-ardoise hover:text-petrole" aria-selected="false">CFA / Organisme de formation</button>
+  </div>
+  <div id="vam-zone" role="tabpanel" tabindex="0" aria-labelledby="vam-tab-vam2" class="flex-1 min-h-0 bg-perle overflow-auto p-3 sm:p-5">
+    <img id="vam-img" src="assets/fiche-vam-2.jpg" alt="" width="1918" height="991" class="block w-full h-auto rounded border border-trait bg-white">
+  </div>
+  <div class="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2 px-4 sm:px-5 py-3 border-t border-trait shrink-0">
+    <p class="hidden sm:block text-xs text-ardoise">Capture de l'outil en cours de développement · données publiques.</p>
+    <div class="contents sm:flex sm:gap-2">
+      <button type="button" id="vam-zoom" aria-pressed="false" class="rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-4 py-2.5 transition-colors">Taille réelle</button>
+      <a id="vam-ouvrir" href="assets/fiche-vam-2.jpg" target="_blank" rel="noopener" class="text-center rounded-md border border-trait hover:border-petrole hover:text-petrole font-semibold text-sm px-4 py-2.5 transition-colors">Ouvrir l'image</a>
+      <button type="button" id="vam-fermer" class="col-span-2 sm:col-span-1 rounded-md bg-petrole hover:bg-petrole-dark text-white font-semibold text-sm px-4 py-2.5 transition-colors">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 function versContact(sujet, message){
   const f = document.getElementById('form-contact');
@@ -444,6 +467,46 @@ document.getElementById('voe-schema-close').addEventListener('click',()=>schemaM
 document.getElementById('voe-schema-fermer').addEventListener('click',()=>schemaModal.close());
 schemaModal.addEventListener('click',e=>{ if(e.target===schemaModal) schemaModal.close(); });
 schemaModal.addEventListener('close',()=>document.body.classList.remove('overflow-hidden'));
+/* ===== VAM : aperçus de la veille ===== */
+const URL_DEMO_VAM = ""; /* ex. "web/index.html?vue=insertion" : si renseignée, le bouton « essai » ouvre la veille en ligne */
+const VAM = {
+  vam2:{ src:'assets/fiche-vam-2.jpg', alt:"Aperçu de l'outil de veille, vue Insertion et FSE+ : échéancier des appels, urgence, critères et statut" },
+  vam1:{ src:'assets/fiche-vam-1.jpg', alt:"Aperçu de l'outil de veille, vue CFA et organisme de formation : marchés de formation, échéances et preuve de veille Qualiopi" }
+};
+const vamModal = document.getElementById('vam-modal');
+const vamImg = document.getElementById('vam-img');
+const vamZoomBtn = document.getElementById('vam-zoom');
+const vamTabs = [...vamModal.querySelectorAll('[data-vam-tab]')];
+function vamZoom(plein){
+  vamZoomBtn.setAttribute('aria-pressed',plein);
+  vamZoomBtn.textContent = plein ? "Ajuster à l'écran" : 'Taille réelle';
+  vamImg.className = plein ? 'block max-w-none w-[1918px] h-auto rounded border border-trait bg-white' : 'block w-full h-auto rounded border border-trait bg-white';
+}
+function vamAfficher(k){
+  const d = VAM[k];
+  vamTabs.forEach(t=>{const on=t.dataset.vamTab===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+  document.getElementById('vam-zone').setAttribute('aria-labelledby','vam-tab-'+k);
+  vamImg.src = d.src; vamImg.alt = d.alt;
+  document.getElementById('vam-ouvrir').href = d.src;
+  vamZoom(false);
+}
+document.querySelectorAll('.vam-open').forEach(b=>b.addEventListener('click',()=>{ vamAfficher(b.dataset.vam); document.body.classList.add('overflow-hidden'); vamModal.showModal(); }));
+vamTabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>vamAfficher(t.dataset.vamTab));
+  t.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    const n=vamTabs[(i+(e.key==='ArrowRight'?1:vamTabs.length-1))%vamTabs.length];n.focus();vamAfficher(n.dataset.vamTab);
+  });
+});
+vamZoomBtn.addEventListener('click',()=>vamZoom(vamZoomBtn.getAttribute('aria-pressed')!=='true'));
+document.getElementById('vam-close').addEventListener('click',()=>vamModal.close());
+document.getElementById('vam-fermer').addEventListener('click',()=>vamModal.close());
+vamModal.addEventListener('click',e=>{ if(e.target===vamModal) vamModal.close(); });
+vamModal.addEventListener('close',()=>document.body.classList.remove('overflow-hidden'));
+document.getElementById('btn-vam').addEventListener('click',()=>{
+  if(URL_DEMO_VAM){ window.open(URL_DEMO_VAM,'_blank','noopener'); return; }
+  versContact("Demande d'essai de la veille des financements et marchés publics","Bonjour, je souhaite un essai de la veille des financements et marchés publics.");
+});
 document.getElementById('form-contact').addEventListener('submit',e=>{
   e.preventDefault();
   const d=new FormData(e.target);
